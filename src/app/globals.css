@@ -2,13 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Variables du système Hybrid Creative Editorial ─────────── */
+/* ─── Palette Dark Minimalist Editorial (uniformité absolue) ── */
 :root {
-  --color-graphite: #101114;
-  --color-ivory: #F2F0EA;
-  --color-white: #FFFFFF;
-  --color-electric: #315BFF;
-  --color-neutral: #6E717A;
+  --bg-main: #0A0A0A;
+  --bg-secondary: #202020;
+  --bg-drawer: #292929;
+  --text-main: #E8E8E8;
+  --text-muted: #858585;
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --accent: #FFFFFF;
 }
 
 @layer base {
@@ -20,23 +22,22 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: var(--color-graphite);
-    color: var(--color-white);
+    background-color: var(--bg-main);
+    color: var(--text-main);
   }
 
   body {
-    background-color: var(--color-graphite);
-    color: var(--color-white);
+    background-color: var(--bg-main);
+    color: var(--text-main);
     font-family: var(--font-manrope), system-ui, sans-serif;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: #315BFF;
-    color: #FFFFFF;
+    background-color: #FFFFFF;
+    color: #0A0A0A;
   }
 
-  /* Respect explicite des préférences système de réduction de mouvement */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
@@ -57,45 +58,36 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #101114;
+    background: #0A0A0A;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #2C2F38;
+    background: #292929;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #315BFF;
+    background: #858585;
   }
 }
 
 @layer components {
-  /* Conteneur éditorial standard */
+  /* Conteneur principal équilibré sur toute la largeur desktop */
   .editorial-container {
-    @apply mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-14;
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-14;
   }
 
-  /* Rythme vertical cohérent entre sections */
+  /* Rythme vertical uniforme entre toutes les sections */
   .editorial-section {
-    @apply py-24 sm:py-28 lg:py-36;
+    @apply py-24 sm:py-28 lg:py-32 border-t border-white/10;
   }
 
-  /* Filet de séparation éditorial */
-  .hairline-dark {
-    @apply border-white/10;
-  }
-
-  .hairline-light {
-    @apply border-[#101114]/12;
-  }
-
-  /* Étiquette d'index de section (ex: 01 — HERO) */
+  /* Étiquette d'index de section */
   .section-eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-[0.22em];
+    @apply font-mono text-[11px] uppercase tracking-[0.22em] text-muted;
   }
 
-  /* Lien avec soulignement animé éditorial */
+  /* Lien avec soulignement animé monochrome */
   .editorial-link {
     @apply relative inline-flex items-center gap-2;
   }
@@ -108,15 +100,4 @@
   .editorial-link:hover::after {
     @apply origin-left scale-x-100;
   }
-}
-
-/* Grain photographique très subtil pour la profondeur des surfaces */
-.editorial-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
-  background-size: 24px 24px;
-}
-
-.editorial-grain-light {
-  background-image: radial-gradient(rgba(16, 17, 20, 0.04) 1px, transparent 0);
-  background-size: 24px 24px;
 }

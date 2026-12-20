@@ -3,7 +3,7 @@
 import { motion, useScroll, useSpring } from 'framer-motion';
 import type { ReactNode } from 'react';
 
-// Courbe d'accélération éditoriale commune à toutes les transitions du site
+// Courbe d'accélération éditoriale commune à toutes les transitions
 export const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 interface MaskRevealProps {
@@ -14,11 +14,11 @@ interface MaskRevealProps {
   immediate?: boolean;
 }
 
-// Révèle un titre ou une ligne en la faisant glisser hors d'un masque invisible
+// Révèle un titre ou une ligne par glissement vertical hors d'un masque
 export function MaskReveal({
   children,
   delay = 0,
-  duration = 0.8,
+  duration = 0.75,
   className = '',
   immediate = false,
 }: MaskRevealProps) {
@@ -53,14 +53,14 @@ interface FadeUpProps {
   className?: string;
 }
 
-// Apparition douce au scroll pour les paragraphes, cartes et blocs éditoriaux
-export function FadeUp({ children, delay = 0, y = 24, className = '' }: FadeUpProps) {
+// Apparition douce au scroll pour les blocs de contenu
+export function FadeUp({ children, delay = 0, y = 20, className = '' }: FadeUpProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.7, delay, ease: EDITORIAL_EASE }}
+      transition={{ duration: 0.65, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
       {children}
@@ -68,7 +68,7 @@ export function FadeUp({ children, delay = 0, y = 24, className = '' }: FadeUpPr
   );
 }
 
-// Barre de progression ultra-fine fixée tout en haut du viewport
+// Barre de progression monochrome ultra-fine en haut de l'écran
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -81,7 +81,7 @@ export function ScrollProgress() {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 z-[70] h-[2px] origin-left bg-electric pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-[70] h-[2px] origin-left bg-accent pointer-events-none"
     />
   );
 }

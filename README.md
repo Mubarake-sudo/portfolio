@@ -15,6 +15,25 @@ Le portfolio est disponible à l’adresse : https://portfolio-khaki-iota-91.ver
 
 ## Journal des modifications
 
+### 20/12/2026 — Nouvelle direction artistique « Dark Minimalist Editorial »
+
+**Identité visuelle & Uniformité monochrome**
+- Passage à une palette sombre strictement uniforme sur l'ensemble du site : fond principal `#0A0A0A`, surfaces secondaires `#202020`, panneau latéral `#292929`, texte `#E8E8E8`, texte secondaire `#858585`, bordures `rgba(255,255,255,0.10)`, accent `#FFFFFF` (aucune alternance colorée ni dégradé)
+- Typographie condensée expressive via `next/font/google` : **Oswald** (grands titres condensés), **Manrope** (corps de texte) et **JetBrains Mono** (index et métadonnées)
+- Suppression complète de la photo personnelle (`/portrait.jpg` retirée du Hero et des composants) et recomposition du Hero sur toute la largeur
+
+**Navigation, Compétences & Projets**
+- **Panneau latéral (`#292929`)** (`Navbar.tsx`) : ouverture/fermeture animée, liens numérotés vers toutes les sections, GitHub, LinkedIn, Email et accès direct à la modale CV PDF (`CvModal.tsx`)
+- **Compétences** (`Skills.tsx`) : grandes catégories condensées alignées à gauche (`FRONTEND`, `BACKEND`, `MOBILE`, `BASE DE DONNÉES`, `OUTILS`) et technologies confirmées à droite avec leurs logos officiels Devicon alignés uniformément
+- **Projets** (`Projects.tsx`) : liste verticale numérotée (`01.` à `09.`) avec grands titres condensés, technologies et séparateurs fins à gauche + panneau d'aperçu visuel `sticky` à droite sur desktop (accordéon intégré sur mobile)
+- **Autres sections** (`About.tsx`, `Experience.tsx`, `Education.tsx`, `Contact.tsx`, `Footer.tsx`) : harmonisées sur la même grille monochrome `#0A0A0A` / `#202020`, avec formulaire Web3Forms protégé contre le spam
+
+**Vérifications**
+- TypeScript (`npx tsc --noEmit`) : 0 erreur
+- ESLint (`npm run lint`) : 0 erreur, 0 avertissement
+- Build de production (`npm run build`) : succès (First Load JS `173 kB`, 6/6 pages statiques)
+- Parité traductions FR / EN : 132 / 132 clés
+
 ### 20/12/2026 — Refonte intégrale « Hybrid Creative Editorial »
 
 **Direction artistique & Identité visuelle**

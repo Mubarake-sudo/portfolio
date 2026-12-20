@@ -13,48 +13,42 @@ export default function About() {
   ];
 
   return (
-    <section
-      id="about"
-      className="relative bg-ivory text-graphite editorial-grain-light editorial-section border-t border-[#101114]/10"
-    >
+    <section id="about" className="relative bg-canvas text-ink editorial-section">
       <div className="editorial-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Colonne gauche : repère éditorial */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-4">
             <FadeUp>
-              <p className="section-eyebrow text-neutralInk">{t('about.eyebrow')}</p>
+              <p className="section-eyebrow">{t('about.eyebrow')}</p>
             </FadeUp>
           </div>
 
-          {/* Colonne droite : déclaration éditoriale + texte humain et concis */}
           <div className="lg:col-span-8">
             <MaskReveal>
-              <h2 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-semibold tracking-editorial leading-[1.05] text-graphite">
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold uppercase tracking-condensed leading-[1.02] text-accent">
                 {t('about.title')}
               </h2>
             </MaskReveal>
 
             <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-10">
-              <FadeUp delay={0.1}>
-                <p className="text-base sm:text-lg leading-relaxed text-graphite font-medium">
+              <FadeUp delay={0.08}>
+                <p className="text-base sm:text-lg leading-relaxed text-ink">
                   {t('about.lead')}
                 </p>
               </FadeUp>
-              <FadeUp delay={0.18}>
-                <p className="text-base sm:text-lg leading-relaxed text-neutralInk-dark">
+              <FadeUp delay={0.14}>
+                <p className="text-base sm:text-lg leading-relaxed text-muted">
                   {t('about.body')}
                 </p>
               </FadeUp>
             </div>
 
-            {/* Ligne de métadonnées sobres */}
-            <div className="mt-14 pt-8 border-t border-[#101114]/12 grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
               {metaItems.map((item, idx) => (
-                <FadeUp key={item.label} delay={0.12 + idx * 0.08}>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutralInk">
+                <FadeUp key={item.label} delay={0.1 + idx * 0.06}>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
                     {item.label}
                   </p>
-                  <p className="mt-2 text-sm sm:text-base font-medium text-graphite">
+                  <p className="mt-2 text-sm sm:text-base font-medium text-ink">
                     {item.value}
                   </p>
                 </FadeUp>

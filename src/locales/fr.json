@@ -7,19 +7,20 @@
     "education": "Formation",
     "contact": "Contact",
     "menu": "Menu",
-    "close": "Fermer"
+    "close": "Fermer",
+    "navigationLabel": "Navigation",
+    "linksLabel": "Liens & CV",
+    "resume": "Consulter le CV"
   },
   "hero": {
     "eyebrow": "01 — PORTFOLIO",
     "location": "ABIDJAN, CÔTE D'IVOIRE",
     "role": "FULL STACK DEVELOPER",
     "tagline": "Je conçois et développe des applications web et mobiles en transformant des idées en solutions numériques concrètes.",
-    "ctaProjects": "Découvrir les projets",
+    "ctaProjects": "Voir les projets",
     "ctaViewCv": "Consulter le CV",
-    "ctaDownloadCv": "Télécharger",
-    "portraitCaption": "PORTRAIT — ABIDJAN",
-    "portraitAlt": "Portrait de Mubarake Aderemou",
-    "scrollHint": "Défiler",
+    "ctaDownloadCv": "Télécharger PDF",
+    "scrollHint": "Défiler pour explorer",
     "cvModalTitle": "Curriculum Vitae — Mubarake Aderemou",
     "cvClose": "Fermer"
   },
@@ -38,31 +39,25 @@
   "skills": {
     "eyebrow": "03 — COMPÉTENCES",
     "title": "Stack technique",
-    "subtitle": "Les langages, frameworks et outils utilisés au quotidien pour concevoir, développer et livrer des applications complètes.",
+    "subtitle": "Les langages, frameworks et outils utilisés pour concevoir, développer et livrer des applications web et mobiles.",
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
       "mobile": "Mobile",
-      "databases": "Bases de données",
+      "databases": "Base de données",
       "tools": "Outils"
     }
   },
   "projects": {
     "eyebrow": "04 — PROJETS",
-    "title": "Sélection de réalisations",
+    "title": "Projets sélectionnés",
     "professionalLabel": "Projets professionnels",
-    "professionalSubtitle": "Sites vitrines conçus et déployés pour des entreprises et agences.",
     "academicLabel": "Projets académiques & personnels",
-    "academicSubtitle": "Applications web et mobiles développées pour explorer des architectures complètes.",
-    "visitSite": "Visiter le site",
-    "openProject": "Ouvrir le projet",
+    "proTag": "PRO",
+    "academicTag": "LAB",
+    "visitSite": "Ouvrir le site",
     "privateDemo": "Projet local / architecture",
-    "filters": {
-      "all": "Tous",
-      "web": "Web",
-      "mobile": "Mobile"
-    },
-    "cursorView": "Voir",
+    "previewLabel": "Aperçu",
     "items": {
       "printTech": {
         "category": "Projet professionnel · Site vitrine",
@@ -148,7 +143,7 @@
     "title": "Parcours académique",
     "types": {
       "diploma": "Diplôme",
-      "program": "Programme intensif",
+      "program": "Formation intensive",
       "certification": "Certification"
     },
     "items": {
@@ -176,7 +171,7 @@
   },
   "contact": {
     "eyebrow": "07 — CONTACT",
-    "title": "Discutons de votre prochain projet.",
+    "title": "Discutons de votre projet.",
     "subtitle": "Un besoin en développement web ou mobile, une collaboration ou une opportunité à explorer ? Envoyez un message direct.",
     "locationLabel": "Localisation",
     "locationValue": "Abidjan, Côte d'Ivoire",
@@ -201,7 +196,7 @@
   },
   "footer": {
     "rights": "Tous droits réservés.",
-    "role": "Développeur Full Stack — Abidjan, Côte d'Ivoire",
+    "role": "Full Stack Developer — Abidjan, Côte d'Ivoire",
     "backToTop": "Haut de page"
   }
 }

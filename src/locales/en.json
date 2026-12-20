@@ -7,19 +7,20 @@
     "education": "Education",
     "contact": "Contact",
     "menu": "Menu",
-    "close": "Close"
+    "close": "Close",
+    "navigationLabel": "Navigation",
+    "linksLabel": "Links & Resume",
+    "resume": "View Resume"
   },
   "hero": {
     "eyebrow": "01 — PORTFOLIO",
     "location": "ABIDJAN, CÔTE D'IVOIRE",
     "role": "FULL STACK DEVELOPER",
     "tagline": "I design and build web and mobile applications, turning ideas into concrete digital solutions.",
-    "ctaProjects": "Explore projects",
+    "ctaProjects": "View projects",
     "ctaViewCv": "View Resume",
-    "ctaDownloadCv": "Download",
-    "portraitCaption": "PORTRAIT — ABIDJAN",
-    "portraitAlt": "Portrait of Mubarake Aderemou",
-    "scrollHint": "Scroll",
+    "ctaDownloadCv": "Download PDF",
+    "scrollHint": "Scroll to explore",
     "cvModalTitle": "Resume — Mubarake Aderemou",
     "cvClose": "Close"
   },
@@ -38,7 +39,7 @@
   "skills": {
     "eyebrow": "03 — SKILLS",
     "title": "Technical stack",
-    "subtitle": "The languages, frameworks, and tools I use to architect, build, and ship complete applications.",
+    "subtitle": "The languages, frameworks, and tools I use to design, build, and ship web and mobile applications.",
     "categories": {
       "frontend": "Frontend",
       "backend": "Backend",
@@ -49,20 +50,14 @@
   },
   "projects": {
     "eyebrow": "04 — PROJECTS",
-    "title": "Selected works",
+    "title": "Selected projects",
     "professionalLabel": "Professional projects",
-    "professionalSubtitle": "Production showcase websites designed and delivered for companies and agencies.",
     "academicLabel": "Academic & personal projects",
-    "academicSubtitle": "Web and mobile applications built to explore end-to-end software architectures.",
+    "proTag": "PRO",
+    "academicTag": "LAB",
     "visitSite": "Visit website",
-    "openProject": "Open project",
     "privateDemo": "Local / architecture project",
-    "filters": {
-      "all": "All",
-      "web": "Web",
-      "mobile": "Mobile"
-    },
-    "cursorView": "View",
+    "previewLabel": "Preview",
     "items": {
       "printTech": {
         "category": "Professional project · Showcase website",
@@ -176,7 +171,7 @@
   },
   "contact": {
     "eyebrow": "07 — CONTACT",
-    "title": "Let's discuss your next project.",
+    "title": "Let's discuss your project.",
     "subtitle": "Looking for a web or mobile developer, a collaboration, or a future opportunity? Send a direct message.",
     "locationLabel": "Location",
     "locationValue": "Abidjan, Côte d'Ivoire",

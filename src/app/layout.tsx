@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Space_Grotesk, Manrope, JetBrains_Mono } from 'next/font/google';
+import { Oswald, Manrope, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import Providers from '@/components/Providers';
 
-// Polices chargées via next/font pour éviter tout flash typographique (FOUT)
-const spaceGrotesk = Space_Grotesk({
+// Polices chargées via next/font : Oswald (titres condensés), Manrope (corps), JetBrains Mono (index)
+const oswald = Oswald({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
-  variable: '--font-space-grotesk',
+  variable: '--font-oswald',
   display: 'swap',
 });
 
@@ -25,9 +25,8 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-// Métadonnées globales pour le référencement (SEO) et le partage social
 export const metadata: Metadata = {
-  title: 'Mubarake Aderemou — Développeur Full Stack',
+  title: 'Mubarake Aderemou — Full Stack Developer',
   description:
     'Portfolio de Mubarake Aderemou, Développeur Full Stack basé à Abidjan, Côte d’Ivoire. Applications web et mobiles, projets professionnels et parcours technique.',
   keywords: [
@@ -36,7 +35,8 @@ export const metadata: Metadata = {
     'Full Stack Developer',
     'Abidjan',
     'Côte d’Ivoire',
-    'Next.js',
+    'React',
+    'Vue.js',
     'Laravel',
     'Flutter',
     'Portfolio',
@@ -48,14 +48,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'fr_FR',
     url: 'https://portfolio-khaki-iota-91.vercel.app/',
-    title: 'Mubarake Aderemou — Développeur Full Stack',
+    title: 'Mubarake Aderemou — Full Stack Developer',
     description:
       'Je conçois et développe des applications web et mobiles en transformant des idées en solutions numériques concrètes.',
     siteName: 'Mubarake Aderemou',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mubarake Aderemou — Développeur Full Stack',
+    title: 'Mubarake Aderemou — Full Stack Developer',
     description: 'Développeur Full Stack basé à Abidjan, Côte d’Ivoire.',
   },
   robots: {
@@ -68,16 +68,16 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#101114',
+  themeColor: '#0A0A0A',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="fr"
-      className={`${spaceGrotesk.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
+      className={`${oswald.variable} ${manrope.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-graphite text-white font-sans antialiased overflow-x-hidden">
+      <body className="bg-canvas text-ink font-sans antialiased overflow-x-hidden">
         <Providers>{children}</Providers>
       </body>
     </html>

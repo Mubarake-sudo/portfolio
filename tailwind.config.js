@@ -8,33 +8,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        graphite: {
-          DEFAULT: '#101114',
-          soft: '#181A1F',
-          muted: '#23262E',
-        },
-        ivory: {
-          DEFAULT: '#F2F0EA',
-          warm: '#E8E4DA',
-        },
-        electric: {
-          DEFAULT: '#315BFF',
-          dark: '#2247D8',
-          soft: '#5578FF',
-        },
-        neutralInk: {
-          DEFAULT: '#6E717A',
-          light: '#A1A5B0',
-          dark: '#3A3D45',
-        },
+        canvas: '#0A0A0A',
+        surface: '#202020',
+        drawer: '#292929',
+        ink: '#E8E8E8',
+        muted: '#858585',
+        accent: '#FFFFFF',
       },
       fontFamily: {
-        display: ['var(--font-space-grotesk)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-oswald)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-manrope)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'monospace'],
       },
       letterSpacing: {
-        editorial: '-0.035em',
+        condensed: '-0.02em',
         widestPlus: '0.22em',
       },
       transitionTimingFunction: {

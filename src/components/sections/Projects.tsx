@@ -2,375 +2,402 @@
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Smartphone, Server } from 'lucide-react';
+import { ArrowUpRight, Server, Smartphone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { PROJECTS } from '@/lib/data';
 import type { Project } from '@/types';
 import { EDITORIAL_EASE, FadeUp, MaskReveal } from '@/components/ui/MotionPrimitives';
 
-type PlatformFilter = 'all' | 'web' | 'mobile';
-
-// Visuel éditorial propre pour les projets sans capture d'écran (sans inventer de fausses images)
-function EditorialPlaceholder({ project }: { project: Project }) {
+// Visuel éditorial monochrome sobre pour les projets sans capture d'écran
+function ProjectTextPlaceholder({ project }: { project: Project }) {
   const isMobile = project.platform === 'mobile';
 
   return (
-    <div className="relative h-full w-full bg-graphite text-white p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-12 -bottom-12 h-44 w-44 rounded-full bg-electric/20 blur-3xl"
-      />
+    <div className="h-full w-full bg-canvas p-6 sm:p-8 flex flex-col justify-between border-b border-white/10">
       <div className="flex items-center justify-between">
-        <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/45">
-          {project.index} — {isMobile ? 'MOBILE APP' : 'WEB ARCHITECTURE'}
+        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+          {project.index} · {isMobile ? 'MOBILE APP' : 'WEB SYSTEM'}
         </span>
-        <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-electric">
-          {isMobile ? <Smartphone size={16} /> : <Server size={16} />}
+        <span className="inline-flex h-8 w-8 items-center justify-center border border-white/15 text-ink">
+          {isMobile ? <Smartphone size={15} /> : <Server size={15} />}
         </span>
       </div>
 
-      <div className="my-auto py-6">
-        <p className="font-display text-2xl sm:text-3xl font-semibold tracking-editorial leading-tight text-white">
+      <div className="my-auto py-8">
+        <p className="font-display text-3xl font-semibold uppercase tracking-condensed text-accent leading-none">
           {project.title}
         </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="font-mono text-[10px] uppercase tracking-[0.16em] px-2.5 py-1 rounded-full border border-white/15 text-white/75"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        <p className="mt-3 font-mono text-xs uppercase tracking-[0.16em] text-muted">
+          {project.technologies.join(' · ')}
+        </p>
       </div>
 
-      <div className="h-px w-full bg-gradient-to-r from-electric via-white/20 to-transparent" />
+      <div className="h-px w-full bg-white/15" />
     </div>
   );
 }
 
-// Mise en scène grand format asymétrique pour les projets professionnels (sur fond Graphite)
-function ProfessionalProjectRow({
-  project,
-  reversed,
-}: {
-  project: Project;
-  reversed: boolean;
-}) {
+// Panneau d'aperçu sticky affiché à droite sur desktop
+function ProjectPreviewPanel({ project }: { project: Project }) {
   const { t } = useTranslation();
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 36 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.8, ease: EDITORIAL_EASE }}
-      className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-12 sm:py-16 border-t border-white/10"
-    >
-      {/* Visuel grand format */}
-      <div className={`lg:col-span-7 ${reversed ? 'lg:order-2' : 'lg:order-1'}`}>
-        <a
-          href={project.demo}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-cursor={t('projects.cursorView')}
-          className="group block relative aspect-[16/10] overflow-hidden rounded-sm border border-white/12 bg-graphite-soft"
-        >
-          {project.image && (
-            <img
-              src={project.image}
-              alt={t(`${project.translationKey}.imageAlt`)}
-              loading="lazy"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
-            />
-          )}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-graphite/45 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-500"
-          />
-          <span className="absolute top-4 left-4 rounded-full bg-graphite/80 backdrop-blur-sm border border-white/15 px-3 py-1 font-mono text-[11px] text-white/80">
-            {project.index}
-          </span>
-        </a>
-      </div>
-
-      {/* Fiche éditoriale */}
-      <div className={`lg:col-span-5 ${reversed ? 'lg:order-1' : 'lg:order-2'}`}>
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-electric">
-          {t(`${project.translationKey}.category`)}
-        </p>
-
-        <h3 className="mt-3 font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-editorial leading-[1.05] text-white">
-          {project.title}
-        </h3>
-
-        <p className="mt-5 text-base text-white/70 leading-relaxed">
-          {t(`${project.translationKey}.description`)}
-        </p>
-
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.technologies.map((tech) => (
-            <span
-              key={tech}
-              className="px-3 py-1 rounded-full border border-white/12 font-mono text-[11px] text-white/75"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        {project.demo && (
-          <div className="mt-8">
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2.5 rounded-full border border-white/25 px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-all duration-300 hover:border-electric hover:bg-electric"
-            >
-              <span>{t('projects.visitSite')}</span>
-              <ArrowUpRight
-                size={15}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
-          </div>
-        )}
-      </div>
-    </motion.article>
-  );
-}
-
-// Carte de la galerie asymétrique (sur fond Ivoire)
-function AcademicProjectCard({
-  project,
-  wide,
-}: {
-  project: Project;
-  wide: boolean;
-}) {
-  const { t } = useTranslation();
-
-  return (
-    <motion.article
-      layout
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 12 }}
-      transition={{ duration: 0.55, ease: EDITORIAL_EASE }}
-      className={`group flex flex-col justify-between bg-white border border-[#101114]/10 rounded-sm overflow-hidden transition-colors duration-300 hover:border-electric/50 ${
-        wide ? 'md:col-span-7' : 'md:col-span-5'
-      }`}
-    >
-      {/* Zone média */}
-      <div
-        data-cursor={project.demo ? t('projects.cursorView') : undefined}
-        className={`relative overflow-hidden border-b border-[#101114]/8 ${
-          wide ? 'aspect-[16/10]' : 'aspect-[16/11]'
-        }`}
-      >
-        {project.image ? (
-          project.demo ? (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block h-full w-full"
-            >
-              <img
-                src={project.image}
-                alt={t(`${project.translationKey}.imageAlt`)}
-                loading="lazy"
-                className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
-              />
-            </a>
-          ) : (
-            <img
-              src={project.image}
-              alt={t(`${project.translationKey}.imageAlt`)}
-              loading="lazy"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-editorial group-hover:scale-[1.04]"
-            />
-          )
-        ) : (
-          <EditorialPlaceholder project={project} />
-        )}
-
-        <span className="absolute top-3.5 left-3.5 rounded-full bg-graphite/85 backdrop-blur-sm px-2.5 py-1 font-mono text-[10px] tracking-[0.16em] text-white">
-          {project.index}
+    <div className="bg-surface border border-white/10 overflow-hidden">
+      <div className="px-5 py-3 border-b border-white/10 flex items-center justify-between">
+        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted">
+          {t('projects.previewLabel')} — {project.index}
+        </span>
+        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ink">
+          {project.kind === 'professional'
+            ? t('projects.proTag')
+            : t('projects.academicTag')}
         </span>
       </div>
 
-      {/* Corps de carte */}
-      <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between gap-6">
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-neutralInk">
-            {t(`${project.translationKey}.category`)}
-          </p>
-
-          <div className="mt-2 flex items-start justify-between gap-4">
-            <h4 className="font-display text-2xl font-semibold tracking-tight text-graphite group-hover:text-electric transition-colors">
-              {project.title}
-            </h4>
-            {project.demo && (
-              <a
-                href={project.demo}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${t('projects.openProject')} — ${project.title}`}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#101114]/15 text-graphite transition-all duration-300 group-hover:border-electric group-hover:bg-electric group-hover:text-white"
-              >
-                <ArrowUpRight size={16} />
-              </a>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={project.id}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.32, ease: EDITORIAL_EASE }}
+        >
+          {/* Capture réelle ou cadre éditorial monochrome */}
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas border-b border-white/10">
+            {project.image ? (
+              <img
+                src={project.image}
+                alt={t(`${project.translationKey}.imageAlt`)}
+                className="h-full w-full object-cover object-top"
+              />
+            ) : (
+              <ProjectTextPlaceholder project={project} />
             )}
           </div>
 
-          <p className="mt-3 text-sm sm:text-[15px] leading-relaxed text-neutralInk-dark">
-            {t(`${project.translationKey}.description`)}
-          </p>
-        </div>
+          {/* Détails du projet sélectionné */}
+          <div className="p-6 space-y-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
+              {t(`${project.translationKey}.category`)}
+            </p>
 
-        <div className="pt-4 border-t border-[#101114]/10 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1.5">
-            {project.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="px-2.5 py-1 rounded-full bg-ivory font-mono text-[10px] uppercase tracking-[0.1em] text-graphite/80"
-              >
-                {tech}
-              </span>
-            ))}
+            <h3 className="font-display text-3xl font-semibold uppercase tracking-condensed text-accent leading-none">
+              {project.title}
+            </h3>
+
+            <p className="text-sm text-ink/80 leading-relaxed">
+              {t(`${project.translationKey}.description`)}
+            </p>
+
+            <div className="pt-2 flex flex-wrap gap-2">
+              {project.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-2.5 py-1 border border-white/10 bg-canvas font-mono text-[10px] uppercase tracking-[0.14em] text-ink/80"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            <div className="pt-4 border-t border-white/10">
+              {project.demo ? (
+                <a
+                  href={project.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 bg-accent text-canvas px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] hover:opacity-85 transition-opacity"
+                >
+                  <span>{t('projects.visitSite')}</span>
+                  <ArrowUpRight
+                    size={14}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </a>
+              ) : (
+                <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                  {t('projects.privateDemo')}
+                </span>
+              )}
+            </div>
           </div>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
 
-          {project.demo ? (
-            <a
-              href={project.demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="editorial-link font-mono text-[11px] uppercase tracking-[0.16em] text-electric font-medium"
-            >
-              <span>{t('projects.openProject')}</span>
-              <ArrowUpRight size={13} />
-            </a>
-          ) : (
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-neutralInk">
-              {t('projects.privateDemo')}
+// Ligne de la liste verticale de projets
+function ProjectListRow({
+  project,
+  isActive,
+  isMobileExpanded,
+  onHover,
+  onSelectMobile,
+}: {
+  project: Project;
+  isActive: boolean;
+  isMobileExpanded: boolean;
+  onHover: () => void;
+  onSelectMobile: () => void;
+}) {
+  const { t } = useTranslation();
+
+  return (
+    <div
+      onMouseEnter={onHover}
+      onFocus={onHover}
+      className="border-b border-white/10"
+    >
+      {/* Version desktop : clic ouvre le site si demo disponible, sinon sélectionne dans l'aperçu */}
+      <div className="hidden lg:block">
+        {project.demo ? (
+          <a
+            href={project.demo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-baseline justify-between gap-6 py-7 transition-colors"
+          >
+            <div className="flex items-baseline gap-6 min-w-0">
+              <span
+                className={`font-mono text-xs transition-colors ${
+                  isActive ? 'text-accent' : 'text-muted'
+                }`}
+              >
+                _{project.index}.
+              </span>
+              <div className="min-w-0">
+                <div className="flex items-center gap-3 flex-wrap">
+                  <h4
+                    className={`font-display text-4xl xl:text-[46px] font-semibold uppercase tracking-condensed leading-none transition-all duration-300 ${
+                      isActive
+                        ? 'text-accent translate-x-2'
+                        : 'text-ink/75 group-hover:text-accent group-hover:translate-x-2'
+                    }`}
+                  >
+                    {project.title}
+                  </h4>
+                  {project.kind === 'professional' && (
+                    <span className="border border-white/25 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+                      {t('projects.proTag')}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-2.5 font-mono text-xs uppercase tracking-[0.12em] text-muted">
+                  {project.technologies.join(' · ')}
+                </p>
+              </div>
+            </div>
+
+            <ArrowUpRight
+              size={22}
+              className={`shrink-0 transition-all duration-300 ${
+                isActive
+                  ? 'text-accent translate-x-0.5 -translate-y-0.5 opacity-100'
+                  : 'text-muted opacity-40 group-hover:opacity-100 group-hover:text-accent'
+              }`}
+            />
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={onHover}
+            className="group w-full text-left flex items-baseline justify-between gap-6 py-7 transition-colors"
+          >
+            <div className="flex items-baseline gap-6 min-w-0">
+              <span
+                className={`font-mono text-xs transition-colors ${
+                  isActive ? 'text-accent' : 'text-muted'
+                }`}
+              >
+                _{project.index}.
+              </span>
+              <div className="min-w-0">
+                <h4
+                  className={`font-display text-4xl xl:text-[46px] font-semibold uppercase tracking-condensed leading-none transition-all duration-300 ${
+                    isActive
+                      ? 'text-accent translate-x-2'
+                      : 'text-ink/75 group-hover:text-accent group-hover:translate-x-2'
+                  }`}
+                >
+                  {project.title}
+                </h4>
+                <p className="mt-2.5 font-mono text-xs uppercase tracking-[0.12em] text-muted">
+                  {project.technologies.join(' · ')}
+                </p>
+              </div>
+            </div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted shrink-0">
+              {project.platform}
             </span>
-          )}
-        </div>
+          </button>
+        )}
       </div>
-    </motion.article>
+
+      {/* Version mobile : ligne cliquable avec aperçu intégré en accordéon */}
+      <div className="lg:hidden">
+        <button
+          type="button"
+          onClick={onSelectMobile}
+          aria-expanded={isMobileExpanded}
+          className="w-full text-left flex items-baseline justify-between gap-4 py-6"
+        >
+          <div className="flex items-baseline gap-4 min-w-0">
+            <span className="font-mono text-xs text-muted">_{project.index}.</span>
+            <div className="min-w-0">
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <h4 className="font-display text-2xl sm:text-3xl font-semibold uppercase tracking-condensed text-accent leading-none">
+                  {project.title}
+                </h4>
+                {project.kind === 'professional' && (
+                  <span className="border border-white/25 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-accent">
+                    {t('projects.proTag')}
+                  </span>
+                )}
+              </div>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
+                {project.technologies.join(' · ')}
+              </p>
+            </div>
+          </div>
+          <span className="font-mono text-sm text-muted shrink-0">
+            {isMobileExpanded ? '−' : '+'}
+          </span>
+        </button>
+
+        <AnimatePresence initial={false}>
+          {isMobileExpanded && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
+              className="overflow-hidden pb-6"
+            >
+              <div className="bg-surface border border-white/10">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-canvas border-b border-white/10">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={t(`${project.translationKey}.imageAlt`)}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  ) : (
+                    <ProjectTextPlaceholder project={project} />
+                  )}
+                </div>
+                <div className="p-5 space-y-3">
+                  <p className="text-sm text-ink/80 leading-relaxed">
+                    {t(`${project.translationKey}.description`)}
+                  </p>
+                  {project.demo ? (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-accent text-canvas px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em]"
+                    >
+                      <span>{t('projects.visitSite')}</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  ) : (
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                      {t('projects.privateDemo')}
+                    </p>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
   );
 }
 
 export default function Projects() {
   const { t } = useTranslation();
-  const [filter, setFilter] = useState<PlatformFilter>('all');
+  const [activeId, setActiveId] = useState<string>(PROJECTS[0].id);
+  const [mobileOpenId, setMobileOpenId] = useState<string | null>(PROJECTS[0].id);
 
   const professionalProjects = PROJECTS.filter((p) => p.kind === 'professional');
   const academicProjects = PROJECTS.filter((p) => p.kind === 'academic');
-  const filteredAcademic =
-    filter === 'all'
-      ? academicProjects
-      : academicProjects.filter((p) => p.platform === filter);
+  const activeProject = PROJECTS.find((p) => p.id === activeId) ?? PROJECTS[0];
 
   return (
-    <section id="projects" className="relative">
-      {/* ─── PARTIE 1 : PROJETS PROFESSIONNELS (Graphite #101114) ─── */}
-      <div className="bg-graphite text-white editorial-grain editorial-section">
-        <div className="editorial-container">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-16">
-            <div className="lg:col-span-4">
-              <FadeUp>
-                <p className="section-eyebrow text-white/50">{t('projects.eyebrow')}</p>
-              </FadeUp>
-            </div>
-            <div className="lg:col-span-8">
-              <MaskReveal>
-                <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-editorial leading-none text-white">
-                  {t('projects.title')}
-                </h2>
-              </MaskReveal>
-              <FadeUp delay={0.1}>
-                <div className="mt-6 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-5">
-                  <span className="font-mono text-xs uppercase tracking-[0.2em] text-electric">
-                    {t('projects.professionalLabel')}
-                  </span>
-                  <span className="text-sm text-white/55">
-                    {t('projects.professionalSubtitle')}
-                  </span>
-                </div>
-              </FadeUp>
-            </div>
+    <section id="projects" className="relative bg-canvas text-ink editorial-section">
+      <div className="editorial-container">
+        {/* En-tête de section */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-14 sm:mb-18">
+          <div className="lg:col-span-4">
+            <FadeUp>
+              <p className="section-eyebrow">{t('projects.eyebrow')}</p>
+            </FadeUp>
           </div>
-
-          <div>
-            {professionalProjects.map((project, idx) => (
-              <ProfessionalProjectRow
-                key={project.id}
-                project={project}
-                reversed={idx % 2 === 1}
-              />
-            ))}
+          <div className="lg:col-span-8">
+            <MaskReveal>
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold uppercase tracking-condensed text-accent leading-none">
+                {t('projects.title')}
+              </h2>
+            </MaskReveal>
           </div>
         </div>
-      </div>
 
-      {/* ─── PARTIE 2 : PROJETS ACADÉMIQUES & PERSONNELS (Ivoire #F2F0EA) ─── */}
-      <div className="bg-ivory text-graphite editorial-grain-light editorial-section border-t border-[#101114]/10">
-        <div className="editorial-container">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 sm:mb-16">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-electric">
-                {t('projects.academicLabel')}
-              </p>
-              <h3 className="mt-3 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-editorial text-graphite">
-                {t('projects.academicSubtitle')}
-              </h3>
+        {/* Layout référence : liste numérotée à gauche, aperçu sticky à droite */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-start">
+          {/* Colonne gauche : liste verticale structurée */}
+          <div className="lg:col-span-7">
+            {/* Sous-groupe Projets professionnels */}
+            <div className="pb-3 border-b border-white/20 flex items-center justify-between">
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
+                {t('projects.professionalLabel')}
+              </span>
+              <span className="font-mono text-[11px] text-muted">01 — 02</span>
             </div>
 
-            {/* Filtre Web / Mobile discret */}
-            <div
-              role="group"
-              aria-label="Filtrer les projets"
-              className="inline-flex items-center gap-1 rounded-full border border-[#101114]/15 bg-white p-1 self-start md:self-auto"
-            >
-              {(['all', 'web', 'mobile'] as const).map((key) => {
-                const active = filter === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setFilter(key)}
-                    className={`px-4 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
-                      active
-                        ? 'bg-graphite text-white'
-                        : 'text-graphite/60 hover:text-graphite'
-                    }`}
-                  >
-                    {t(`projects.filters.${key}`)}
-                  </button>
-                );
-              })}
+            <div>
+              {professionalProjects.map((project) => (
+                <ProjectListRow
+                  key={project.id}
+                  project={project}
+                  isActive={activeId === project.id}
+                  isMobileExpanded={mobileOpenId === project.id}
+                  onHover={() => setActiveId(project.id)}
+                  onSelectMobile={() =>
+                    setMobileOpenId((prev) => (prev === project.id ? null : project.id))
+                  }
+                />
+              ))}
+            </div>
+
+            {/* Sous-groupe Projets académiques & personnels */}
+            <div className="mt-14 pb-3 border-b border-white/15 flex items-center justify-between">
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+                {t('projects.academicLabel')}
+              </span>
+              <span className="font-mono text-[11px] text-muted">03 — 09</span>
+            </div>
+
+            <div>
+              {academicProjects.map((project) => (
+                <ProjectListRow
+                  key={project.id}
+                  project={project}
+                  isActive={activeId === project.id}
+                  isMobileExpanded={mobileOpenId === project.id}
+                  onHover={() => setActiveId(project.id)}
+                  onSelectMobile={() =>
+                    setMobileOpenId((prev) => (prev === project.id ? null : project.id))
+                  }
+                />
+              ))}
             </div>
           </div>
 
-          {/* Grille asymétrique 12 colonnes (7/5 puis 5/7) */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8">
-            <AnimatePresence mode="popLayout">
-              {filteredAcademic.map((project, idx) => {
-                const row = Math.floor(idx / 2);
-                const isFirstInRow = idx % 2 === 0;
-                const wide = row % 2 === 0 ? isFirstInRow : !isFirstInRow;
-                return (
-                  <AcademicProjectCard
-                    key={project.id}
-                    project={project}
-                    wide={filteredAcademic.length === 1 ? true : wide}
-                  />
-                );
-              })}
-            </AnimatePresence>
+          {/* Colonne droite : aperçu visuel sticky (desktop) */}
+          <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28">
+            <ProjectPreviewPanel project={activeProject} />
           </div>
         </div>
       </div>

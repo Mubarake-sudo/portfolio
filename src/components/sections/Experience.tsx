@@ -9,28 +9,25 @@ export default function Experience() {
   const { t } = useTranslation();
 
   return (
-    <section
-      id="experience"
-      className="relative bg-ivory text-graphite editorial-grain-light editorial-section border-t border-[#101114]/12"
-    >
+    <section id="experience" className="relative bg-canvas text-ink editorial-section">
       <div className="editorial-container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 sm:mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-16 sm:mb-20">
           <div className="lg:col-span-4">
             <FadeUp>
-              <p className="section-eyebrow text-neutralInk">{t('experience.eyebrow')}</p>
+              <p className="section-eyebrow">{t('experience.eyebrow')}</p>
             </FadeUp>
           </div>
           <div className="lg:col-span-8">
             <MaskReveal>
-              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-editorial leading-none text-graphite">
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold uppercase tracking-condensed leading-none text-accent">
                 {t('experience.title')}
               </h2>
             </MaskReveal>
           </div>
         </div>
 
-        {/* Timeline architecturale */}
-        <div className="relative border-t border-[#101114]/12 divide-y divide-[#101114]/12">
+        {/* Liste éditoriale monochrome */}
+        <div className="border-t border-white/10 divide-y divide-white/10">
           {EXPERIENCES.map((exp, idx) => {
             const missionsRaw = t(`${exp.translationKey}.missions`, {
               returnObjects: true,
@@ -40,43 +37,36 @@ export default function Experience() {
             return (
               <motion.article
                 key={exp.id}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.7, delay: idx * 0.08, ease: EDITORIAL_EASE }}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 py-10 sm:py-12 items-start"
+                transition={{ duration: 0.65, delay: idx * 0.07, ease: EDITORIAL_EASE }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 py-10 sm:py-12 items-start"
               >
-                {/* Colonne gauche : index + période + statut actuel */}
                 <div className="lg:col-span-4 flex flex-col gap-3">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-electric font-medium">
-                      {exp.index}
-                    </span>
-                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-neutralInk">
-                      {t(`${exp.translationKey}.period`)}
-                    </span>
+                  <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.16em]">
+                    <span className="text-accent">_{exp.index}.</span>
+                    <span className="text-muted">{t(`${exp.translationKey}.period`)}</span>
                   </div>
 
                   {exp.current && (
-                    <span className="inline-flex items-center gap-2 self-start rounded-full bg-electric/10 border border-electric/25 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-electric font-medium">
-                      <span className="h-1.5 w-1.5 rounded-full bg-electric" />
+                    <span className="self-start border border-white/25 bg-surface px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
                       {t('experience.currentBadge')}
                     </span>
                   )}
                 </div>
 
-                {/* Colonne droite : entreprise, rôle, pôle et missions réelles */}
                 <div className="lg:col-span-8">
                   <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-                    <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-graphite">
+                    <h3 className="font-display text-3xl sm:text-4xl font-semibold uppercase tracking-condensed text-accent leading-none">
                       {exp.company}
                     </h3>
-                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-neutralInk-dark">
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-muted">
                       {t(`${exp.translationKey}.department`)}
                     </span>
                   </div>
 
-                  <p className="mt-2 text-base sm:text-lg font-medium text-electric">
+                  <p className="mt-3 text-base sm:text-lg font-medium text-ink">
                     {t(`${exp.translationKey}.role`)}
                   </p>
 
@@ -85,18 +75,18 @@ export default function Experience() {
                       {missions.map((mission, mIdx) => (
                         <li
                           key={mIdx}
-                          className="flex items-start gap-3 text-sm sm:text-base text-neutralInk-dark leading-relaxed"
+                          className="flex items-start gap-3 text-sm sm:text-base text-muted leading-relaxed"
                         >
                           <span
                             aria-hidden="true"
-                            className="mt-2.5 h-1 w-3 shrink-0 bg-electric"
+                            className="mt-2.5 h-px w-3 shrink-0 bg-ink/50"
                           />
                           <span>{mission}</span>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-5 text-sm text-neutralInk italic">
+                    <p className="mt-5 text-sm text-muted italic">
                       {t('experience.pendingMissions')}
                     </p>
                   )}
