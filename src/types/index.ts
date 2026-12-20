@@ -1,82 +1,44 @@
 export interface Project {
   id: string;
+  index: string;
   title: string;
-  description: string;
-  longDescription?: string;
-  translationKey?: string;
-  category?: string;
-  kind?: 'professional' | 'academic';
+  translationKey: string;
+  kind: 'professional' | 'academic';
+  platform: 'web' | 'mobile';
   technologies: string[];
   image?: string;
-  github?: string;
   demo?: string;
-  featured?: boolean;
-  year?: number;
 }
 
 export interface Experience {
   id: string;
+  index: string;
   company: string;
-  role: string;
-  service?: string;
-  period: string;
-  description: string[];
-  technologies?: string[];
-  logo?: string;
+  translationKey: string;
   current?: boolean;
 }
 
-export interface Education {
+export interface EducationItem {
   id: string;
-  institution: string;
-  degree: string;
-  period: string;
-  description?: string;
-  logo?: string;
+  year: string;
+  translationKey: string;
+  type: 'diploma' | 'program' | 'certification';
 }
 
-export interface Certification {
-  id: string;
-  title: string;
-  issuer: string;
-  date: string;
-  credentialId?: string;
-  image?: string;
-  url?: string;
-}
-
-export interface Service {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  features: string[];
-}
-
-export interface Skill {
-  name: string;
-  category: string;
-}
-
-export interface TechStack {
-  name: string;
-  icon: string;
-  category: string;
+export interface SkillGroup {
+  id: 'frontend' | 'backend' | 'mobile' | 'databases' | 'tools';
+  index: string;
+  items: string[];
 }
 
 export interface NavItem {
-  label: string;
+  id: string;
   href: string;
+  translationKey: string;
 }
 
 export interface SocialLink {
-  platform: string;
-  url: string;
-  icon: string;
-}
-
-export interface Stat {
+  platform: 'GitHub' | 'LinkedIn' | 'Email' | 'Portfolio';
   label: string;
-  value: string;
-  suffix?: string;
+  url: string;
 }

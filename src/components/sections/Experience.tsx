@@ -1,180 +1,109 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef } from 'react';
-import { Award, Calendar } from 'lucide-react';
-import { CERTIFICATIONS, EXPERIENCES, EDUCATION } from '@/lib/data';
+import { useTranslation } from 'react-i18next';
+import { EXPERIENCES } from '@/lib/data';
+import { EDITORIAL_EASE, FadeUp, MaskReveal } from '@/components/ui/MotionPrimitives';
 
 export default function Experience() {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const { t } = useTranslation();
 
   return (
-    <section id="experience" ref={ref} className="relative section-padding">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <p className="section-subtitle">Mon parcours</p>
-          <h2 className="section-title">Expérience & Formation</h2>
-        </motion.div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          {/* Experience */}
-          <div>
-            <h3 className="text-lg font-bold text-white/80 mb-8 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#0A84FF] to-[#00D9FF] flex items-center justify-center">
-                <span className="text-white text-xs font-bold">XP</span>
-              </div>
-              Expérience Professionnelle
-            </h3>
-
-            <div className="relative pl-8">
-              {/* Timeline line */}
-              <div className="absolute left-3 top-0 bottom-0 w-px timeline-line" />
-
-              <div className="space-y-10">
-                {EXPERIENCES.map((exp, i) => (
-                  <motion.div
-                    key={exp.id}
-                    initial={{ opacity: 0, x: -30 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.6, delay: i * 0.15 }}
-                    className="relative"
-                  >
-                    {/* Timeline dot */}
-                    <div className={`absolute -left-[21px] top-1.5 w-4 h-4 rounded-full border-2 ${
-                      exp.current
-                        ? 'bg-[#0A84FF] border-[#00D9FF] shadow-glow'
-                        : 'bg-[#081B33] border-[#0A84FF]/50'
-                    }`} />
-
-                    {/* Card */}
-                    <div className="card ml-4">
-                      <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                        <div>
-                          <h4 className="font-bold text-white">{exp.role}</h4>
-                          <p className="text-[#0A84FF] font-semibold text-sm">{exp.company}</p>
-                          {exp.service && (
-                            <p className="text-white/50 text-xs mt-1">{exp.service}</p>
-                          )}
-                        </div>
-                        <div className="flex items-center gap-1.5 text-white/40 text-xs">
-                          <Calendar size={12} />
-                          <span>{exp.period}</span>
-                          {exp.current && (
-                            <span className="ml-1 px-2 py-0.5 bg-emerald-500/20 text-emerald-400 rounded-full text-xs font-medium">
-                              Actuel
-                            </span>
-                          )}
-                        </div>
-                      </div>
-
-                      {exp.description.length > 0 ? (
-                        <ul className="space-y-1.5 mb-4">
-                          {exp.description.map((desc, j) => (
-                            <li key={j} className="text-white/50 text-sm flex items-start gap-2">
-                              <span className="text-[#0A84FF] mt-1.5 flex-shrink-0">▸</span>
-                              {desc}
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="text-white/35 text-sm italic mb-4">
-                          Missions et réalisations à compléter prochainement.
-                        </p>
-                      )}
-
-                      {exp.technologies && (
-                        <div className="flex flex-wrap gap-1.5">
-                          {exp.technologies.map((tech) => (
-                            <span key={tech} className="tech-badge">{tech}</span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
+    <section
+      id="experience"
+      className="relative bg-ivory text-graphite editorial-grain-light editorial-section border-t border-[#101114]/12"
+    >
+      <div className="editorial-container">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 sm:mb-20">
+          <div className="lg:col-span-4">
+            <FadeUp>
+              <p className="section-eyebrow text-neutralInk">{t('experience.eyebrow')}</p>
+            </FadeUp>
           </div>
+          <div className="lg:col-span-8">
+            <MaskReveal>
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-editorial leading-none text-graphite">
+                {t('experience.title')}
+              </h2>
+            </MaskReveal>
+          </div>
+        </div>
 
-          {/* Education */}
-          <div>
-            <h3 className="text-lg font-bold text-white/80 mb-8 flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D9FF] to-[#0A84FF] flex items-center justify-center">
-                <span className="text-white text-xs font-bold">ÉD</span>
-              </div>
-              Formation
-            </h3>
+        {/* Timeline architecturale */}
+        <div className="relative border-t border-[#101114]/12 divide-y divide-[#101114]/12">
+          {EXPERIENCES.map((exp, idx) => {
+            const missionsRaw = t(`${exp.translationKey}.missions`, {
+              returnObjects: true,
+            });
+            const missions = Array.isArray(missionsRaw) ? (missionsRaw as string[]) : [];
 
-            <div className="relative pl-8">
-              <div className="absolute left-3 top-0 bottom-0 w-px timeline-line" />
-
-              <div className="space-y-10">
-                {EDUCATION.map((edu, i) => (
-                  <motion.div
-                    key={edu.id}
-                    initial={{ opacity: 0, x: -30 }}
-                    animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ duration: 0.6, delay: 0.3 + i * 0.15 }}
-                    className="relative"
-                  >
-                    <div className="absolute -left-[21px] top-1.5 w-4 h-4 rounded-full bg-[#00D9FF]/20 border-2 border-[#00D9FF]/50 shadow-cyan-glow" />
-
-                    <div className="card ml-4">
-                      <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
-                        <div>
-                          <h4 className="font-bold text-white">{edu.degree}</h4>
-                          <p className="text-[#00D9FF] font-semibold text-sm">{edu.institution}</p>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-white/40 text-xs">
-                          <Calendar size={12} />
-                          <span>{edu.period}</span>
-                        </div>
-                      </div>
-
-                      {edu.description && (
-                        <p className="text-white/50 text-sm leading-relaxed">{edu.description}</p>
-                      )}
-
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            {/* Certifications */}
-            <div className="mt-12">
-              <h3 className="text-lg font-bold text-white/80 mb-6 flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D9FF] to-[#0A84FF] flex items-center justify-center">
-                  <Award size={16} className="text-white" />
-                </div>
-                Certifications
-              </h3>
-              <div className="space-y-4 pl-8">
-                {CERTIFICATIONS.map((cert) => (
-                  <div key={cert.id} className="card ml-4">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <h4 className="font-bold text-white">{cert.title}</h4>
-                        <p className="text-[#00D9FF] font-semibold text-sm">{cert.issuer}</p>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-white/40 text-xs">
-                        <Calendar size={12} />
-                        <span>{cert.date}</span>
-                      </div>
-                    </div>
+            return (
+              <motion.article
+                key={exp.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.7, delay: idx * 0.08, ease: EDITORIAL_EASE }}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 py-10 sm:py-12 items-start"
+              >
+                {/* Colonne gauche : index + période + statut actuel */}
+                <div className="lg:col-span-4 flex flex-col gap-3">
+                  <div className="flex items-center gap-3">
+                    <span className="font-mono text-xs text-electric font-medium">
+                      {exp.index}
+                    </span>
+                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-neutralInk">
+                      {t(`${exp.translationKey}.period`)}
+                    </span>
                   </div>
-                ))}
-              </div>
-            </div>
 
-          </div>
+                  {exp.current && (
+                    <span className="inline-flex items-center gap-2 self-start rounded-full bg-electric/10 border border-electric/25 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-electric font-medium">
+                      <span className="h-1.5 w-1.5 rounded-full bg-electric" />
+                      {t('experience.currentBadge')}
+                    </span>
+                  )}
+                </div>
+
+                {/* Colonne droite : entreprise, rôle, pôle et missions réelles */}
+                <div className="lg:col-span-8">
+                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+                    <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-graphite">
+                      {exp.company}
+                    </h3>
+                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-neutralInk-dark">
+                      {t(`${exp.translationKey}.department`)}
+                    </span>
+                  </div>
+
+                  <p className="mt-2 text-base sm:text-lg font-medium text-electric">
+                    {t(`${exp.translationKey}.role`)}
+                  </p>
+
+                  {missions.length > 0 ? (
+                    <ul className="mt-5 space-y-2.5">
+                      {missions.map((mission, mIdx) => (
+                        <li
+                          key={mIdx}
+                          className="flex items-start gap-3 text-sm sm:text-base text-neutralInk-dark leading-relaxed"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-2.5 h-1 w-3 shrink-0 bg-electric"
+                          />
+                          <span>{mission}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-5 text-sm text-neutralInk italic">
+                      {t('experience.pendingMissions')}
+                    </p>
+                  )}
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

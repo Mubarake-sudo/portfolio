@@ -1,16 +1,13 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import en from '@/locales/en.json';
 import fr from '@/locales/fr.json';
-import zh from '@/locales/zh.json';
-import ar from '@/locales/ar.json';
+import en from '@/locales/en.json';
 
+// Configuration bilingue FR / EN intégrale — toutes les sections disposent de leurs clés traduites
 i18n.use(initReactI18next).init({
   resources: {
-    en: { translation: en },
     fr: { translation: fr },
-    zh: { translation: zh },
-    ar: { translation: ar },
+    en: { translation: en },
   },
   lng: 'fr',
   fallbackLng: 'fr',

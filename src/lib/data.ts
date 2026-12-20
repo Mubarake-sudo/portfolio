@@ -1,160 +1,227 @@
-// Données statiques du portfolio : sert de source unique de vérité pour tout le site
-import type { Project, Experience, Education, Certification, Skill, TechStack, NavItem, SocialLink } from '@/types';
+// Source unique de vérité pour les données vérifiées du portfolio
+import type {
+  Project,
+  Experience,
+  EducationItem,
+  SkillGroup,
+  NavItem,
+  SocialLink,
+} from '@/types';
 
-// Éléments du menu de navigation avec ancres vers les sections correspondantes
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Accueil', href: '#hero' },
-  { label: 'À propos', href: '#about' },
-  { label: 'Compétences', href: '#skills' },
-  { label: 'Projets', href: '#projects' },
-  { label: 'Parcours', href: '#experience' },
-  { label: 'Contact', href: '#contact' },
+  { id: 'about', href: '#about', translationKey: 'nav.about' },
+  { id: 'skills', href: '#skills', translationKey: 'nav.skills' },
+  { id: 'projects', href: '#projects', translationKey: 'nav.projects' },
+  { id: 'experience', href: '#experience', translationKey: 'nav.experience' },
+  { id: 'education', href: '#education', translationKey: 'nav.education' },
 ];
 
-// Liens vers les profils professionnels externes et contact direct
 export const SOCIAL_LINKS: SocialLink[] = [
-  { platform: 'GitHub', url: 'https://github.com/Mubarake-sudo', icon: 'github' },
-  { platform: 'LinkedIn', url: 'https://www.linkedin.com/in/mubarake-aderemou-25a05a417/', icon: 'linkedin' },
-  { platform: 'Email', url: 'mailto:mubarake.aderemou@epitech.eu', icon: 'mail' },
+  {
+    platform: 'Email',
+    label: 'mubarake.aderemou@epitech.eu',
+    url: 'mailto:mubarake.aderemou@epitech.eu',
+  },
+  {
+    platform: 'GitHub',
+    label: 'github.com/Mubarake-sudo',
+    url: 'https://github.com/Mubarake-sudo',
+  },
+  {
+    platform: 'LinkedIn',
+    label: 'linkedin.com/in/mubarake-aderemou',
+    url: 'https://www.linkedin.com/in/mubarake-aderemou-25a05a417/',
+  },
+  {
+    platform: 'Portfolio',
+    label: 'portfolio-khaki-iota-91.vercel.app',
+    url: 'https://portfolio-khaki-iota-91.vercel.app/',
+  },
 ];
 
-// Inventaire des compétences techniques regroupées par spécialité
-export const SKILLS: Skill[] = [
-  { name: 'HTML', category: 'Frontend' }, { name: 'CSS', category: 'Frontend' },
-  { name: 'JavaScript', category: 'Frontend' }, { name: 'TypeScript', category: 'Frontend' },
-  { name: 'React', category: 'Frontend' }, { name: 'Vue.js', category: 'Frontend' },
-  { name: 'Tailwind CSS', category: 'Frontend' }, { name: 'Bootstrap', category: 'Frontend' },
-  { name: 'PHP', category: 'Backend' }, { name: 'Laravel', category: 'Backend' },
-  { name: 'Python', category: 'Backend' }, { name: 'Django', category: 'Backend' },
-  { name: 'Flask', category: 'Backend' }, { name: 'Node.js', category: 'Backend' },
-  { name: 'NestJS', category: 'Backend' }, { name: 'Flutter', category: 'Mobile' },
-  { name: 'Dart', category: 'Mobile' }, { name: 'MySQL', category: 'Database' },
-  { name: 'MongoDB', category: 'Database' }, { name: 'PostgreSQL', category: 'Database' },
-  { name: 'Git', category: 'Outils' }, { name: 'GitHub', category: 'Outils' },
+// Compétences classées par domaine, sans pourcentages ni niveaux arbitraires
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    id: 'frontend',
+    index: '01',
+    items: [
+      'HTML',
+      'CSS',
+      'JavaScript',
+      'TypeScript',
+      'React',
+      'Vue.js',
+      'Tailwind CSS',
+      'Bootstrap',
+    ],
+  },
+  {
+    id: 'backend',
+    index: '02',
+    items: ['PHP', 'Laravel', 'Python', 'Django', 'Flask', 'Node.js', 'NestJS'],
+  },
+  {
+    id: 'mobile',
+    index: '03',
+    items: ['Flutter', 'Dart'],
+  },
+  {
+    id: 'databases',
+    index: '04',
+    items: ['MySQL', 'MongoDB', 'PostgreSQL'],
+  },
+  {
+    id: 'tools',
+    index: '05',
+    items: ['Git', 'GitHub'],
+  },
 ];
 
-// Technologies affichées sous forme d'icônes dans la bannière interactive
-export const TECH_STACK: TechStack[] = [
-  { name: 'HTML', icon: 'html5', category: 'Frontend' }, { name: 'CSS', icon: 'css3', category: 'Frontend' },
-  { name: 'JavaScript', icon: 'javascript', category: 'Frontend' }, { name: 'TypeScript', icon: 'typescript', category: 'Frontend' },
-  { name: 'React', icon: 'react', category: 'Frontend' }, { name: 'Vue.js', icon: 'vuejs', category: 'Frontend' },
-  { name: 'Tailwind CSS', icon: 'tailwindcss', category: 'Frontend' }, { name: 'Bootstrap', icon: 'bootstrap', category: 'Frontend' },
-  { name: 'Flutter', icon: 'flutter', category: 'Mobile' }, { name: 'Dart', icon: 'dart', category: 'Mobile' },
-  { name: 'PHP', icon: 'php', category: 'Backend' }, { name: 'Laravel', icon: 'laravel', category: 'Backend' },
-  { name: 'Python', icon: 'python', category: 'Backend' }, { name: 'Django', icon: 'django', category: 'Backend' },
-  { name: 'Flask', icon: 'flask', category: 'Backend' }, { name: 'Node.js', icon: 'nodejs', category: 'Backend' },
-  { name: 'NestJS', icon: 'nestjs', category: 'Backend' }, { name: 'MySQL', icon: 'mysql', category: 'Database' },
-  { name: 'MongoDB', icon: 'mongodb', category: 'Database' }, { name: 'PostgreSQL', icon: 'postgresql', category: 'Database' },
-  { name: 'Git', icon: 'git', category: 'Outils' }, { name: 'GitHub', icon: 'github', category: 'Outils' },
-];
-
-// Liste des projets réalisés : featured: true pour afficher en priorité sur la page
+// Projets professionnels (clients) puis projets académiques et personnels
 export const PROJECTS: Project[] = [
   {
     id: 'print-tech-studio',
+    index: '01',
     title: 'PRINT-TECH STUDIO',
-    description: "Conception et développement d'un site vitrine professionnel pour PRINT-TECH STUDIO, une entreprise spécialisée dans la communication visuelle, l'imprimerie et la signalétique. Le site présente les services, les réalisations, les vidéos de chantiers et les moyens de contact de l'entreprise.",
-    translationKey: 'projects.printTech',
-    category: 'Projet professionnel — Site vitrine client',
+    translationKey: 'projects.items.printTech',
     kind: 'professional',
+    platform: 'web',
     technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Lenis'],
     demo: 'https://print-tech-studio.vercel.app/',
     image: '/images/projects/print-tech-studio.png',
-    featured: true,
   },
   {
     id: 'jb-creation',
+    index: '02',
     title: 'JB CREATION',
-    description: "Conception et développement d'un site vitrine pour une agence de communication visuelle et digitale, présentant ses services, ses réalisations, ses offres, ses conseils et ses moyens de contact. Interface bilingue français/anglais.",
-    translationKey: 'projects.jbCreation',
-    category: 'Projet professionnel — Site vitrine',
+    translationKey: 'projects.items.jbCreation',
     kind: 'professional',
+    platform: 'web',
     technologies: ['HTML', 'CSS', 'JavaScript'],
     demo: 'https://jb-creation-five.vercel.app/',
     image: '/images/projects/jb-creation.png',
-    featured: true,
-  },
-  {
-    id: 'mycontacts',
-    title: 'MyContacts',
-    description: "MyContacts est une application web développée avec Vue.js 3 permettant de gérer un carnet de contacts. Les données sont persistées via une API REST (JSON Server).",
-    kind: 'academic',
-    technologies: ['Vue.js 3', 'Vite', 'Vue Router', 'Tailwind CSS', 'Bootstrap', 'JSON Server', 'REST API'],
-    demo: 'https://contact-api-mubadev.vercel.app/contacts',
-    image: '/Contact api.png',
-    featured: true,
-  },
-  {
-    id: 'post-it',
-    title: 'Post-it App',
-    description: 'Application web permettant de créer, consulter, modifier et supprimer des notes / Post-it.',
-    kind: 'academic',
-    technologies: ['Vue.js', 'TypeScript', 'REST API', 'Tailwind CSS'],
-    demo: 'https://positproject.vercel.app/',
-    image: '/post It.png',
-    featured: true,
-  },
-  {
-    id: 'furniture-shop',
-    title: 'Furniture Shop',
-    description: "Furniture Shop est une boutique e-commerce responsive développée uniquement avec HTML, CSS et JavaScript.",
-    kind: 'academic',
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Algolia Search'],
-    demo: 'https://boutique-e-commerce-statique.vercel.app/',
-    image: '/Furniture Shop.png',
-    featured: true,
   },
   {
     id: 'linkora',
-    title: 'Linkora',
-    description: "Plateforme sociale permettant aux utilisateurs de partager des URLs, d'interagir avec les publications et de découvrir du contenu partagé.",
+    index: '03',
+    title: 'LINKORA',
+    translationKey: 'projects.items.linkora',
     kind: 'academic',
+    platform: 'web',
     technologies: ['Laravel', 'Vue.js', 'MySQL', 'Tailwind CSS'],
+    demo: 'https://yowl-lyart.vercel.app/',
     image: '/Linkora — Social URL Platform.png',
-    featured: false,
+  },
+  {
+    id: 'transfer-online',
+    index: '04',
+    title: 'TRANSFER ONLINE',
+    translationKey: 'projects.items.transferOnline',
+    kind: 'academic',
+    platform: 'mobile',
+    technologies: ['Flutter', 'Dart'],
+  },
+  {
+    id: 'mycontacts',
+    index: '05',
+    title: 'MYCONTACTS',
+    translationKey: 'projects.items.mycontacts',
+    kind: 'academic',
+    platform: 'web',
+    technologies: ['Vue.js', 'REST API', 'Tailwind CSS'],
+    demo: 'https://contact-api-mubadev.vercel.app/contacts',
+    image: '/Contact api.png',
   },
   {
     id: 'vortexads',
-    title: 'VortexADS',
-    description: 'Marketplace d\u2019annonces permettant aux utilisateurs de publier et consulter des annonces à travers une interface web responsive.',
+    index: '06',
+    title: 'VORTEXADS',
+    translationKey: 'projects.items.vortexads',
     kind: 'academic',
+    platform: 'web',
     technologies: ['Laravel', 'PHP', 'MySQL', 'Bootstrap'],
     image: '/VortexADS au lieu de FreeADS.png',
-    featured: false,
+  },
+  {
+    id: 'furniture-shop',
+    index: '07',
+    title: 'FURNITURE SHOP',
+    translationKey: 'projects.items.furnitureShop',
+    kind: 'academic',
+    platform: 'web',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    demo: 'https://boutique-e-commerce-statique.vercel.app/',
+    image: '/Furniture Shop.png',
+  },
+  {
+    id: 'post-it',
+    index: '08',
+    title: 'POST-IT',
+    translationKey: 'projects.items.postIt',
+    kind: 'academic',
+    platform: 'web',
+    technologies: ['Vue.js', 'TypeScript', 'REST API', 'Tailwind CSS'],
+    demo: 'https://post-it-phithree.vercel.app/',
+    image: '/post It.png',
   },
   {
     id: 'concert-booking',
-    title: 'Concert Booking Platform',
-    description: 'Application de réservation de concerts avec gestion des billets, authentification, favoris et fonctionnalités d\u2019analyse.',
+    index: '09',
+    title: 'CONCERT BOOKING PLATFORM',
+    translationKey: 'projects.items.concertBooking',
     kind: 'academic',
-    technologies: ['NestJS', 'MongoDB', 'TypeScript', 'HTML/CSS'],
-    featured: false,
+    platform: 'web',
+    technologies: ['NestJS', 'MongoDB', 'TypeScript'],
   },
 ];
 
-// Expériences professionnelles.
-// Pour compléter le stage Orange, ajouter les missions réelles dans le tableau `description`
-// et les technologies utilisées dans `technologies` (uniquement celles réellement utilisées).
+// Parcours professionnel — Orange actuel (missions évolutives) + expériences réelles vérifiées
 export const EXPERIENCES: Experience[] = [
   {
-    id: 'orange-digital-center',
-    company: 'Orange / Orange Digital Center',
-    role: 'Stagiaire en développement informatique',
-    service: 'Pôle Développement informatique',
-    period: '7 octobre 2026 – Aujourd\'hui',
-    description: [],
+    id: 'orange',
+    index: '01',
+    company: 'ORANGE',
+    translationKey: 'experience.items.orange',
     current: true,
+  },
+  {
+    id: 'btas',
+    index: '02',
+    company: 'BTAS / BAMBA SERVICES',
+    translationKey: 'experience.items.btas',
+  },
+  {
+    id: 'moobicom',
+    index: '03',
+    company: 'MOOBICOM',
+    translationKey: 'experience.items.moobicom',
   },
 ];
 
-// Formations et diplômes obtenus
-export const EDUCATION: Education[] = [
-  { id: 'bac', institution: 'Baccalauréat D — obtenu en 2022', degree: 'Baccalauréat D', period: '2022' },
-  { id: 'bts', institution: 'BTS Informatique – Développeur d’Applications — validé en 2025', degree: 'BTS Informatique – Développeur d’Applications', period: '2025' },
-  { id: 'wecode', institution: 'WeCode by Epitech', degree: 'Formation Fullstack — WeCode by Epitech', period: 'Janvier 2026 – Juillet 2026' },
-];
-
-// Certifications confirmées
-export const CERTIFICATIONS: Certification[] = [
-  { id: 'python-essentials-1', title: 'Essentiels de Python 1', issuer: 'Certification obtenue en 2026', date: '2026' },
+// Formations et certifications vérifiées
+export const EDUCATION_ITEMS: EducationItem[] = [
+  {
+    id: 'python-essentials-1',
+    year: '2026',
+    translationKey: 'education.items.python',
+    type: 'certification',
+  },
+  {
+    id: 'wecode',
+    year: '2026',
+    translationKey: 'education.items.wecode',
+    type: 'program',
+  },
+  {
+    id: 'bts',
+    year: '2025',
+    translationKey: 'education.items.bts',
+    type: 'diploma',
+  },
+  {
+    id: 'bac',
+    year: '2022',
+    translationKey: 'education.items.bac',
+    type: 'diploma',
+  },
 ];

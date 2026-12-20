@@ -1,33 +1,207 @@
 {
-  "name": "Mubarake Aderemou",
-  "fullStack": "Développeur Full Stack",
-  "downloadCV": "Télécharger CV",
-  "heroLine1": "Je construis des interfaces qui impressionnent.",
-  "heroLine2": "Prêt à construire l'avenir avec vous.",
-  "contactMe": "Contactez-moi",
-  "status": {
-    "badge": "En expérience professionnelle · Ouvert aux opportunités futures",
-    "contactTitle": "En expérience professionnelle",
-    "contactText": "Actuellement en stage chez Orange Digital Center. Je reste ouvert à discuter d'opportunités futures compatibles avec ma situation.",
-    "footer": "En expérience professionnelle · Ouvert aux opportunités futures",
-    "about": "Aujourd'hui en stage chez Orange Digital Center, je reste ouvert à discuter d'opportunités futures compatibles avec ma situation professionnelle."
+  "nav": {
+    "about": "À propos",
+    "skills": "Compétences",
+    "projects": "Projets",
+    "experience": "Expérience",
+    "education": "Formation",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Fermer"
+  },
+  "hero": {
+    "eyebrow": "01 — PORTFOLIO",
+    "location": "ABIDJAN, CÔTE D'IVOIRE",
+    "role": "FULL STACK DEVELOPER",
+    "tagline": "Je conçois et développe des applications web et mobiles en transformant des idées en solutions numériques concrètes.",
+    "ctaProjects": "Découvrir les projets",
+    "ctaViewCv": "Consulter le CV",
+    "ctaDownloadCv": "Télécharger",
+    "portraitCaption": "PORTRAIT — ABIDJAN",
+    "portraitAlt": "Portrait de Mubarake Aderemou",
+    "scrollHint": "Défiler",
+    "cvModalTitle": "Curriculum Vitae — Mubarake Aderemou",
+    "cvClose": "Fermer"
+  },
+  "about": {
+    "eyebrow": "02 — À PROPOS",
+    "title": "Construire des systèmes utiles, propres et durables.",
+    "lead": "Je suis développeur Full Stack, formé en informatique et à travers le programme WeCode by Epitech.",
+    "body": "Je m'intéresse à la conception d'applications web et mobiles, au développement backend, aux interfaces utilisateur et à la résolution de problèmes techniques.",
+    "metaLocationLabel": "Localisation",
+    "metaLocationValue": "Abidjan, Côte d'Ivoire",
+    "metaRoleLabel": "Position actuelle",
+    "metaRoleValue": "Stagiaire en développement informatique — Orange",
+    "metaFocusLabel": "Domaines",
+    "metaFocusValue": "Web, Mobile, Backend & Interfaces"
+  },
+  "skills": {
+    "eyebrow": "03 — COMPÉTENCES",
+    "title": "Stack technique",
+    "subtitle": "Les langages, frameworks et outils utilisés au quotidien pour concevoir, développer et livrer des applications complètes.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "databases": "Bases de données",
+      "tools": "Outils"
+    }
   },
   "projects": {
-    "professionalTitle": "Projets professionnels",
-    "professionalSubtitle": "Réalisations pour des clients",
-    "academicTitle": "Projets académiques & personnels",
-    "academicSubtitle": "Formation et projets personnels",
-    "printTech": {
-      "category": "Projet professionnel — Site vitrine client",
-      "description": "Conception et développement d'un site vitrine professionnel pour PRINT-TECH STUDIO, une entreprise spécialisée dans la communication visuelle, l'imprimerie et la signalétique. Le site présente les services, les réalisations, les vidéos de chantiers et les moyens de contact de l'entreprise.",
-      "imageAlt": "Aperçu du site vitrine de PRINT-TECH STUDIO",
-      "visit": "Visiter le site"
+    "eyebrow": "04 — PROJETS",
+    "title": "Sélection de réalisations",
+    "professionalLabel": "Projets professionnels",
+    "professionalSubtitle": "Sites vitrines conçus et déployés pour des entreprises et agences.",
+    "academicLabel": "Projets académiques & personnels",
+    "academicSubtitle": "Applications web et mobiles développées pour explorer des architectures complètes.",
+    "visitSite": "Visiter le site",
+    "openProject": "Ouvrir le projet",
+    "privateDemo": "Projet local / architecture",
+    "filters": {
+      "all": "Tous",
+      "web": "Web",
+      "mobile": "Mobile"
     },
-    "jbCreation": {
-      "category": "Projet professionnel — Site vitrine",
-      "description": "Conception et développement d'un site vitrine pour une agence de communication visuelle et digitale, présentant ses services, ses réalisations, ses offres, ses conseils et ses moyens de contact. Interface bilingue français/anglais.",
-      "imageAlt": "Aperçu du site vitrine de JB CREATION",
-      "visit": "Visiter le site"
+    "cursorView": "Voir",
+    "items": {
+      "printTech": {
+        "category": "Projet professionnel · Site vitrine",
+        "description": "Site vitrine professionnel pour une entreprise spécialisée dans la communication visuelle, l'imprimerie, la signalétique et la production publicitaire.",
+        "imageAlt": "Aperçu du site PRINT-TECH STUDIO"
+      },
+      "jbCreation": {
+        "category": "Projet professionnel · Agence digitale",
+        "description": "Site vitrine professionnel pour une agence de communication visuelle et digitale, présentant ses services, réalisations et moyens de contact.",
+        "imageAlt": "Aperçu du site JB CREATION"
+      },
+      "linkora": {
+        "category": "Application web sociale",
+        "description": "Application web sociale développée avec Laravel, Vue.js et MySQL autour du partage et de la découverte de contenus.",
+        "imageAlt": "Aperçu de l'application Linkora"
+      },
+      "transferOnline": {
+        "category": "Application mobile · Flutter / Dart",
+        "description": "Application mobile Flutter/Dart autour de la consultation et du transfert de forfaits téléphoniques.",
+        "imageAlt": "Présentation de l'application Transfer Online"
+      },
+      "mycontacts": {
+        "category": "Gestion de contacts · API REST",
+        "description": "Application de gestion de contacts développée avec Vue.js et une API REST.",
+        "imageAlt": "Aperçu de l'application MyContacts"
+      },
+      "vortexads": {
+        "category": "Plateforme d'annonces",
+        "description": "Projet de gestion et de publication d'annonces développé avec Laravel, PHP et MySQL.",
+        "imageAlt": "Aperçu de VortexADS"
+      },
+      "furnitureShop": {
+        "category": "Boutique e-commerce",
+        "description": "Projet de boutique e-commerce avec catalogue, recherche et filtres dynamiques.",
+        "imageAlt": "Aperçu de Furniture Shop"
+      },
+      "postIt": {
+        "category": "Application de notes",
+        "description": "Application web de gestion de notes permettant de créer, consulter, modifier et organiser ses Post-it.",
+        "imageAlt": "Aperçu de l'application Post-it"
+      },
+      "concertBooking": {
+        "category": "Plateforme de réservation",
+        "description": "Projet de réservation de concerts développé avec NestJS et MongoDB.",
+        "imageAlt": "Présentation de Concert Booking Platform"
+      }
     }
+  },
+  "experience": {
+    "eyebrow": "05 — EXPÉRIENCE",
+    "title": "Parcours professionnel",
+    "currentBadge": "En poste",
+    "pendingMissions": "Missions en cours — section prête à être complétée ultérieurement.",
+    "items": {
+      "orange": {
+        "role": "Stagiaire en développement informatique",
+        "department": "Pôle Développement informatique",
+        "period": "Octobre 2026 — Aujourd'hui",
+        "missions": []
+      },
+      "btas": {
+        "role": "Gestionnaire Web",
+        "department": "BTAS / Bamba Services",
+        "period": "Septembre 2025 — Février 2026",
+        "missions": [
+          "Conception et gestion technique du site web de l'entreprise."
+        ]
+      },
+      "moobicom": {
+        "role": "Stagiaire Développeur Web",
+        "department": "Moobicom",
+        "period": "Février 2025 — Janvier 2026",
+        "missions": [
+          "Développement et amélioration d'interfaces web (intégration HTML / CSS).",
+          "Participation à la logique front-end.",
+          "Tests et correction de bugs."
+        ]
+      }
+    }
+  },
+  "education": {
+    "eyebrow": "06 — FORMATION & CERTIFICATIONS",
+    "title": "Parcours académique",
+    "types": {
+      "diploma": "Diplôme",
+      "program": "Programme intensif",
+      "certification": "Certification"
+    },
+    "items": {
+      "python": {
+        "title": "Essentiels de Python 1",
+        "institution": "Python Institute · Cisco Networking Academy · Cybastion IT Academy",
+        "period": "2026"
+      },
+      "wecode": {
+        "title": "WeCode by Epitech",
+        "institution": "Formation Full Stack",
+        "period": "Janvier — Juillet 2026"
+      },
+      "bts": {
+        "title": "BTS Informatique – Développeur d'Applications",
+        "institution": "Diplôme validé en 2025",
+        "period": "2025"
+      },
+      "bac": {
+        "title": "Baccalauréat D",
+        "institution": "Série scientifique",
+        "period": "2022"
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "07 — CONTACT",
+    "title": "Discutons de votre prochain projet.",
+    "subtitle": "Un besoin en développement web ou mobile, une collaboration ou une opportunité à explorer ? Envoyez un message direct.",
+    "locationLabel": "Localisation",
+    "locationValue": "Abidjan, Côte d'Ivoire",
+    "linksLabel": "Coordonnées & Réseaux",
+    "form": {
+      "nameLabel": "Nom complet",
+      "namePlaceholder": "Votre nom",
+      "emailLabel": "Adresse email",
+      "emailPlaceholder": "vous@exemple.com",
+      "subjectLabel": "Sujet",
+      "subjectPlaceholder": "Objet de votre message",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Décrivez brièvement votre besoin ou votre message...",
+      "submit": "Envoyer le message",
+      "sending": "Envoi en cours...",
+      "success": "Message envoyé avec succès. Je vous répondrai rapidement.",
+      "error": "L'envoi a échoué. Vous pouvez également m'écrire directement par email.",
+      "spamWait": "Veuillez patienter quelques instants avant d'envoyer votre message.",
+      "cooldown": "Un message vient d'être envoyé. Merci de patienter avant un nouvel envoi.",
+      "validationError": "Merci de remplir tous les champs avec des informations valides (message d'au moins 10 caractères)."
+    }
+  },
+  "footer": {
+    "rights": "Tous droits réservés.",
+    "role": "Développeur Full Stack — Abidjan, Côte d'Ivoire",
+    "backToTop": "Haut de page"
   }
 }

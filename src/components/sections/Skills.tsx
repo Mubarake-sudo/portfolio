@@ -1,85 +1,72 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useRef, useState } from 'react';
-import { SKILLS } from '@/lib/data';
-
-// Code couleur attribué à chaque domaine pour faciliter l'identification visuelle
-const CATEGORY_COLORS: Record<string, string> = {
-  Frontend: '#0A84FF',
-  Backend: '#00D9FF',
-  Database: '#FF6B35',
-  Mobile: '#34D399',
-  Outils: '#A78BFA',
-};
-
-// Liste des filtres disponibles pour le tri des compétences
-const categories = ['Tous', 'Frontend', 'Backend', 'Database', 'Mobile', 'Outils'];
+import { useTranslation } from 'react-i18next';
+import { SKILL_GROUPS } from '@/lib/data';
+import { EDITORIAL_EASE, FadeUp, MaskReveal } from '@/components/ui/MotionPrimitives';
 
 export default function Skills() {
-  const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-80px' });
-  const [activeCategory, setActiveCategory] = useState('Tous');
-
-  // Filtre les compétences selon l'onglet sélectionné, ou affiche la liste complète si "Tous" est actif
-  const filtered = activeCategory === 'Tous' ? SKILLS : SKILLS.filter((skill) => skill.category === activeCategory);
+  const { t } = useTranslation();
 
   return (
-    <section id="skills" ref={ref} className="relative section-padding">
-      <div className="max-w-7xl mx-auto relative">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
-        >
-          <p className="section-subtitle">Technologies utilisées</p>
-          <h2 className="section-title">Compétences</h2>
-          <p className="text-white/40 text-sm max-w-lg mx-auto mt-3">
-            Une sélection de technologies utilisées dans mes projets web et mobiles.
-          </p>
-        </motion.div>
-
-        <div className="flex flex-wrap gap-2 justify-center mb-12">
-          {categories.map((category) => {
-            const active = activeCategory === category;
-            const color = CATEGORY_COLORS[category] ?? '#0A84FF';
-            return (
-              <button
-                key={category}
-                onClick={() => setActiveCategory(category)}
-                className="px-4 py-1.5 rounded-full text-sm font-semibold border transition-all duration-200"
-                style={{
-                  borderColor: active ? color : 'rgba(255,255,255,0.1)',
-                  background: active ? `${color}22` : 'transparent',
-                  color: active ? color : 'rgba(255,255,255,0.4)',
-                }}
-              >
-                {category}
-              </button>
-            );
-          })}
+    <section
+      id="skills"
+      className="relative bg-white text-graphite editorial-section border-t border-[#101114]/10"
+    >
+      <div className="editorial-container">
+        {/* En-tête asymétrique */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 sm:mb-20">
+          <div className="lg:col-span-4">
+            <FadeUp>
+              <p className="section-eyebrow text-neutralInk">{t('skills.eyebrow')}</p>
+            </FadeUp>
+          </div>
+          <div className="lg:col-span-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <MaskReveal>
+              <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-editorial leading-none text-graphite">
+                {t('skills.title')}
+              </h2>
+            </MaskReveal>
+            <FadeUp delay={0.1}>
+              <p className="text-sm sm:text-base text-neutralInk-dark max-w-md leading-relaxed">
+                {t('skills.subtitle')}
+              </p>
+            </FadeUp>
+          </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {filtered.map((skill, index) => {
-            const color = CATEGORY_COLORS[skill.category] ?? '#0A84FF';
-            return (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.4, delay: index * 0.04 }}
-                className="card text-center border border-white/[0.06] hover:border-white/20 transition-colors"
-              >
-                <span className="block font-semibold text-white text-sm">{skill.name}</span>
-                <span className="block mt-2 text-[10px] uppercase tracking-widest" style={{ color }}>
-                  {skill.category}
+        {/* Matrice éditoriale par catégories (sans pourcentages ni niveaux inventés) */}
+        <div className="border-t border-[#101114]/12 divide-y divide-[#101114]/12">
+          {SKILL_GROUPS.map((group, groupIdx) => (
+            <motion.div
+              key={group.id}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: groupIdx * 0.06, ease: EDITORIAL_EASE }}
+              className="group grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 py-8 sm:py-10 items-baseline transition-colors duration-300 hover:bg-ivory/50 -mx-4 px-4 sm:-mx-6 sm:px-6 rounded-sm"
+            >
+              <div className="lg:col-span-4 flex items-baseline gap-4">
+                <span className="font-mono text-xs text-electric font-medium">
+                  {group.index}
                 </span>
-              </motion.div>
-            );
-          })}
+                <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-graphite uppercase">
+                  {t(`skills.categories.${group.id}`)}
+                </h3>
+              </div>
+
+              <div className="lg:col-span-8 flex flex-wrap gap-2.5 sm:gap-3">
+                {group.items.map((tech) => (
+                  <span
+                    key={tech}
+                    className="inline-flex items-center px-4 py-2 rounded-full border border-[#101114]/14 bg-white text-sm font-medium text-graphite transition-all duration-200 hover:border-electric hover:text-electric"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

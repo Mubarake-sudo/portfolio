@@ -1,39 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ─── CSS Custom Properties ─────────────────────────────── */
+/* ─── Variables du système Hybrid Creative Editorial ─────────── */
 :root {
-  --bg-primary: #f7f7f7;
-  --bg-secondary: #f2f4f7;
-  --accent-blue: #0A84FF;
-  --accent-cyan: #00D9FF;
-  --text-primary: #111827;
-  --text-secondary: rgba(17,24,39,0.72);
-  --text-muted: rgba(17,24,39,0.5);
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-border: rgba(17, 24, 39, 0.08);
-  --card-bg: rgba(255, 255, 255, 0.92);
-  --shadow-card: 0 20px 60px rgba(17, 24, 39, 0.08);
+  --color-graphite: #101114;
+  --color-ivory: #F2F0EA;
+  --color-white: #FFFFFF;
+  --color-electric: #315BFF;
+  --color-neutral: #6E717A;
 }
 
-html.dark {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #050816;
-  --accent-blue: #4EA6FF;
-  --accent-cyan: #00F7FF;
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255,255,255,0.76);
-  --text-muted: rgba(255,255,255,0.45);
-  --glass-bg: rgba(255,255,255,0.08);
-  --glass-border: rgba(255,255,255,0.12);
-  --card-bg: rgba(8, 27, 51, 0.72);
-  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.4);
-}
-
-/* ─── Base ─────────────────────────────────────────────── */
 @layer base {
   * {
     box-sizing: border-box;
@@ -43,19 +20,36 @@ html.dark {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: var(--color-graphite);
+    color: var(--color-white);
   }
 
   body {
-    background-color: var(--bg-primary);
-    color: var(--text-primary);
-    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--color-graphite);
+    color: var(--color-white);
+    font-family: var(--font-manrope), system-ui, sans-serif;
     overflow-x: hidden;
-    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
-    background: rgba(10, 132, 255, 0.3);
-    color: #fff;
+    background-color: #315BFF;
+    color: #FFFFFF;
+  }
+
+  /* Respect explicite des préférences système de réduction de mouvement */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 
   ::-webkit-scrollbar {
@@ -63,226 +57,66 @@ html.dark {
   }
 
   ::-webkit-scrollbar-track {
-    background: var(--bg-primary);
+    background: #101114;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(10, 132, 255, 0.4);
-    border-radius: 3px;
+    background: #2C2F38;
+    border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(10, 132, 255, 0.6);
+    background: #315BFF;
   }
 }
 
-/* ─── Components ──────────────────────────────────────── */
 @layer components {
-  .glass {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+  /* Conteneur éditorial standard */
+  .editorial-container {
+    @apply mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-14;
   }
 
-  .glass-strong {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+  /* Rythme vertical cohérent entre sections */
+  .editorial-section {
+    @apply py-24 sm:py-28 lg:py-36;
   }
 
-  .gradient-text {
-    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  /* Filet de séparation éditorial */
+  .hairline-dark {
+    @apply border-white/10;
   }
 
-  .gradient-border {
-    position: relative;
+  .hairline-light {
+    @apply border-[#101114]/12;
   }
 
-  .gradient-border::before {
+  /* Étiquette d'index de section (ex: 01 — HERO) */
+  .section-eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.22em];
+  }
+
+  /* Lien avec soulignement animé éditorial */
+  .editorial-link {
+    @apply relative inline-flex items-center gap-2;
+  }
+
+  .editorial-link::after {
     content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
-    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+    @apply absolute bottom-0 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-300 ease-editorial;
   }
 
-  .section-padding {
-    @apply px-4 sm:px-6 md:px-12 lg:px-24 py-20 lg:py-32;
-  }
-
-  .section-title {
-    @apply text-4xl md:text-5xl font-bold mb-4 gradient-text;
-  }
-
-  .section-subtitle {
-    @apply text-base text-white/50 font-medium uppercase tracking-widest mb-3;
-  }
-
-  .btn-primary {
-    @apply relative inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm
-           bg-gradient-to-r from-[#0A84FF] to-[#00D9FF] text-white
-           shadow-glow transition-all duration-300
-           hover:shadow-glow-lg hover:scale-105 active:scale-95;
-  }
-
-  .btn-outline {
-    @apply relative inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm
-           border border-white/20 text-white glass
-           transition-all duration-300
-           hover:border-[#0A84FF]/60 hover:bg-[#0A84FF]/10 hover:scale-105 active:scale-95;
-  }
-
-  .card {
-    @apply relative glass rounded-2xl p-6 transition-all duration-300
-           hover:border-[#0A84FF]/30 hover:shadow-card;
-  }
-
-  .tech-badge {
-    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium
-           glass border border-white/10 text-white/70
-           transition-all duration-200 hover:border-[#0A84FF]/40 hover:text-[#0A84FF];
-  }
-
-  .skill-bar {
-    @apply h-1.5 rounded-full bg-white/10 overflow-hidden;
-  }
-
-  .skill-bar-fill {
-    @apply h-full rounded-full bg-gradient-to-r from-[#0A84FF] to-[#00D9FF];
-  }
-
-  .nav-link {
-    @apply text-sm text-white/60 font-medium transition-all duration-200
-           hover:text-white relative;
-  }
-
-  .nav-link.active {
-    @apply text-[#0A84FF];
+  .editorial-link:hover::after {
+    @apply origin-left scale-x-100;
   }
 }
 
-/* ─── Utilities ───────────────────────────────────────── */
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
-  .animate-in {
-    animation: fadeUp 0.6s ease-out forwards;
-  }
+/* Grain photographique très subtil pour la profondeur des surfaces */
+.editorial-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
 }
 
-/* ─── Background Grids & Patterns ─────────────────────── */
-.bg-grid {
-  background-image:
-    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-  background-size: 50px 50px;
-}
-
-.bg-dots {
-  background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 30px 30px;
-}
-
-/* ─── Particle Canvas ─────────────────────────────────── */
-#particles-canvas {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ─── Section Glow Effects ────────────────────────────── */
-.glow-top {
-  position: relative;
-}
-
-.glow-top::before {
-  content: '';
-  position: absolute;
-  top: -100px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 600px;
-  height: 300px;
-  background: radial-gradient(ellipse, rgba(10,132,255,0.08) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-/* ─── Project Card Hover ──────────────────────────────── */
-.project-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 20px 60px rgba(10, 132, 255, 0.15);
-}
-
-/* ─── Timeline ────────────────────────────────────────── */
-.timeline-line {
-  background: linear-gradient(to bottom, var(--accent-blue), var(--accent-cyan), transparent);
-}
-
-/* ─── Gradient Orbs ───────────────────────────────────── */
-.orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-  animation: float 8s ease-in-out infinite;
-}
-
-.orb-blue {
-  background: radial-gradient(circle, rgba(10,132,255,0.25) 0%, transparent 70%);
-}
-
-.orb-cyan {
-  background: radial-gradient(circle, rgba(0,217,255,0.15) 0%, transparent 70%);
-  animation-delay: 4s;
-}
-
-/* ─── Keyframes (required for CSS animations outside Tailwind) ─ */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
-
-@keyframes fadeUp {
-  0% { opacity: 0; transform: translateY(30px); }
-  100% { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-@keyframes gradient {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+.editorial-grain-light {
+  background-image: radial-gradient(rgba(16, 17, 20, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
 }

@@ -1,33 +1,207 @@
 {
-  "name": "Mubarake Aderemou",
-  "fullStack": "Full Stack Developer",
-  "downloadCV": "Download CV",
-  "heroLine1": "I build interfaces that impress.",
-  "heroLine2": "Ready to build the future with you.",
-  "contactMe": "Contact me",
-  "status": {
-    "badge": "Currently gaining professional experience · Open to future opportunities",
-    "contactTitle": "Currently gaining professional experience",
-    "contactText": "I am currently doing an internship at Orange Digital Center. I remain open to discussing future opportunities that fit my current situation.",
-    "footer": "Currently gaining professional experience · Open to future opportunities",
-    "about": "I am currently doing an internship at Orange Digital Center and remain open to discussing future opportunities that fit my professional situation."
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "experience": "Experience",
+    "education": "Education",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close"
+  },
+  "hero": {
+    "eyebrow": "01 — PORTFOLIO",
+    "location": "ABIDJAN, CÔTE D'IVOIRE",
+    "role": "FULL STACK DEVELOPER",
+    "tagline": "I design and build web and mobile applications, turning ideas into concrete digital solutions.",
+    "ctaProjects": "Explore projects",
+    "ctaViewCv": "View Resume",
+    "ctaDownloadCv": "Download",
+    "portraitCaption": "PORTRAIT — ABIDJAN",
+    "portraitAlt": "Portrait of Mubarake Aderemou",
+    "scrollHint": "Scroll",
+    "cvModalTitle": "Resume — Mubarake Aderemou",
+    "cvClose": "Close"
+  },
+  "about": {
+    "eyebrow": "02 — ABOUT",
+    "title": "Building useful, clean, and durable digital systems.",
+    "lead": "I am a Full Stack Developer trained in computer science and through the WeCode by Epitech program.",
+    "body": "My work focuses on designing web and mobile applications, backend development, user interfaces, and solving concrete technical problems.",
+    "metaLocationLabel": "Location",
+    "metaLocationValue": "Abidjan, Côte d'Ivoire",
+    "metaRoleLabel": "Current position",
+    "metaRoleValue": "Software Development Intern — Orange",
+    "metaFocusLabel": "Focus areas",
+    "metaFocusValue": "Web, Mobile, Backend & Interfaces"
+  },
+  "skills": {
+    "eyebrow": "03 — SKILLS",
+    "title": "Technical stack",
+    "subtitle": "The languages, frameworks, and tools I use to architect, build, and ship complete applications.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "mobile": "Mobile",
+      "databases": "Databases",
+      "tools": "Tools"
+    }
   },
   "projects": {
-    "professionalTitle": "Professional projects",
-    "professionalSubtitle": "Client work",
-    "academicTitle": "Academic & personal projects",
-    "academicSubtitle": "Training and personal projects",
-    "printTech": {
-      "category": "Professional project — Client showcase website",
-      "description": "Design and development of a professional showcase website for PRINT-TECH STUDIO, a company specialising in visual communication, printing and signage. The website presents the company's services, projects, site videos and contact options.",
-      "imageAlt": "Preview of the PRINT-TECH STUDIO showcase website",
-      "visit": "Visit website"
+    "eyebrow": "04 — PROJECTS",
+    "title": "Selected works",
+    "professionalLabel": "Professional projects",
+    "professionalSubtitle": "Production showcase websites designed and delivered for companies and agencies.",
+    "academicLabel": "Academic & personal projects",
+    "academicSubtitle": "Web and mobile applications built to explore end-to-end software architectures.",
+    "visitSite": "Visit website",
+    "openProject": "Open project",
+    "privateDemo": "Local / architecture project",
+    "filters": {
+      "all": "All",
+      "web": "Web",
+      "mobile": "Mobile"
     },
-    "jbCreation": {
-      "category": "Professional project — Showcase website",
-      "description": "Design and development of a showcase website for a visual and digital communications agency, presenting its services, portfolio, offers, advice and contact options. French/English interface.",
-      "imageAlt": "Preview of the JB CREATION showcase website",
-      "visit": "Visit website"
+    "cursorView": "View",
+    "items": {
+      "printTech": {
+        "category": "Professional project · Showcase website",
+        "description": "Professional showcase website for a company specializing in visual communication, printing, signage, and advertising production.",
+        "imageAlt": "Preview of PRINT-TECH STUDIO website"
+      },
+      "jbCreation": {
+        "category": "Professional project · Digital agency",
+        "description": "Professional showcase website for a visual and digital communication agency, highlighting its services, portfolio, and contact channels.",
+        "imageAlt": "Preview of JB CREATION website"
+      },
+      "linkora": {
+        "category": "Social web application",
+        "description": "Social web application built with Laravel, Vue.js, and MySQL for sharing and discovering curated links.",
+        "imageAlt": "Preview of Linkora application"
+      },
+      "transferOnline": {
+        "category": "Mobile application · Flutter / Dart",
+        "description": "Flutter/Dart mobile application focused on viewing and transferring mobile phone plans.",
+        "imageAlt": "Presentation of Transfer Online mobile app"
+      },
+      "mycontacts": {
+        "category": "Contact management · REST API",
+        "description": "Contact management web application built with Vue.js and a REST API.",
+        "imageAlt": "Preview of MyContacts application"
+      },
+      "vortexads": {
+        "category": "Classified ads platform",
+        "description": "Classified ads management and publishing platform built with Laravel, PHP, and MySQL.",
+        "imageAlt": "Preview of VortexADS"
+      },
+      "furnitureShop": {
+        "category": "E-commerce storefront",
+        "description": "E-commerce storefront project featuring a product catalog, search, and dynamic filters.",
+        "imageAlt": "Preview of Furniture Shop"
+      },
+      "postIt": {
+        "category": "Note-taking application",
+        "description": "Web application for creating, reading, editing, and organizing Post-it notes.",
+        "imageAlt": "Preview of Post-it application"
+      },
+      "concertBooking": {
+        "category": "Booking platform",
+        "description": "Concert booking platform built with NestJS and MongoDB.",
+        "imageAlt": "Presentation of Concert Booking Platform"
+      }
     }
+  },
+  "experience": {
+    "eyebrow": "05 — EXPERIENCE",
+    "title": "Professional background",
+    "currentBadge": "Current",
+    "pendingMissions": "Ongoing internship — missions ready to be detailed later.",
+    "items": {
+      "orange": {
+        "role": "Software Development Intern",
+        "department": "Software Development Department",
+        "period": "October 2026 — Present",
+        "missions": []
+      },
+      "btas": {
+        "role": "Web Manager",
+        "department": "BTAS / Bamba Services",
+        "period": "September 2025 — February 2026",
+        "missions": [
+          "Design and technical management of the company website."
+        ]
+      },
+      "moobicom": {
+        "role": "Web Developer Intern",
+        "department": "Moobicom",
+        "period": "February 2025 — January 2026",
+        "missions": [
+          "Development and improvement of web interfaces (HTML / CSS integration).",
+          "Contribution to front-end logic.",
+          "Testing and bug fixing."
+        ]
+      }
+    }
+  },
+  "education": {
+    "eyebrow": "06 — EDUCATION & CERTIFICATIONS",
+    "title": "Academic background",
+    "types": {
+      "diploma": "Diploma",
+      "program": "Intensive program",
+      "certification": "Certification"
+    },
+    "items": {
+      "python": {
+        "title": "Python Essentials 1",
+        "institution": "Python Institute · Cisco Networking Academy · Cybastion IT Academy",
+        "period": "2026"
+      },
+      "wecode": {
+        "title": "WeCode by Epitech",
+        "institution": "Full Stack Program",
+        "period": "January — July 2026"
+      },
+      "bts": {
+        "title": "BTS in Computer Science – Application Developer",
+        "institution": "Graduated in 2025",
+        "period": "2025"
+      },
+      "bac": {
+        "title": "Baccalauréat D",
+        "institution": "Science track",
+        "period": "2022"
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "07 — CONTACT",
+    "title": "Let's discuss your next project.",
+    "subtitle": "Looking for a web or mobile developer, a collaboration, or a future opportunity? Send a direct message.",
+    "locationLabel": "Location",
+    "locationValue": "Abidjan, Côte d'Ivoire",
+    "linksLabel": "Direct channels",
+    "form": {
+      "nameLabel": "Full name",
+      "namePlaceholder": "Your name",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "you@example.com",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "Subject of your message",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Briefly describe your project or inquiry...",
+      "submit": "Send message",
+      "sending": "Sending...",
+      "success": "Message sent successfully. I will get back to you shortly.",
+      "error": "Submission failed. You can also reach out directly via email.",
+      "spamWait": "Please wait a moment before submitting your message.",
+      "cooldown": "A message was just sent. Please wait before sending another one.",
+      "validationError": "Please fill in all fields with valid details (message must be at least 10 characters)."
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "role": "Full Stack Developer — Abidjan, Côte d'Ivoire",
+    "backToTop": "Back to top"
   }
 }

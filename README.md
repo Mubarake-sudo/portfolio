@@ -15,6 +15,33 @@ Le portfolio est disponible à l’adresse : https://portfolio-khaki-iota-91.ver
 
 ## Journal des modifications
 
+### 20/12/2026 — Refonte intégrale « Hybrid Creative Editorial »
+
+**Direction artistique & Identité visuelle**
+- Refonte complète de l'interface vers une direction éditoriale contemporaine alternant surfaces sombres Graphite (`#101114`) et surfaces claires Ivoire (`#F2F0EA`) / Blanc (`#FFFFFF`), avec un accent Bleu électrique (`#315BFF`) réservé aux interactions et repères clés
+- Typographie éditoriale chargée via `next/font/google` : **Space Grotesk** (Display), **Manrope** (Corps/UI) et **JetBrains Mono** (index et métadonnées)
+- Nouveau Hero asymétrique sans écran de blocage, avec révélation cinétique par masques, localisation Abidjan, accès direct aux projets/CV (modale PDF + téléchargement) et intégration discrète du portrait réel (`/portrait.jpg`)
+
+**Architecture des 7 sections & Contenus**
+- **01 — Hero** (`Hero.tsx`) : composition typographique monumentale et parallaxe maîtrisée
+- **02 — À propos** (`About.tsx`) : présentation concise et professionnelle sur fond Ivoire
+- **03 — Compétences** (`Skills.tsx`) : matrice structurée en 5 catégories (Frontend, Backend, Mobile, Bases de données, Outils) sans pourcentages arbitraires
+- **04 — Projets** (`Projects.tsx`) : mise en scène grand format asymétrique des projets professionnels (`PRINT-TECH STUDIO`, `JB CREATION`) sur fond Graphite, puis galerie éditoriale filtrable (Tous / Web / Mobile) des 7 projets académiques et personnels incluant `Transfer Online` (Flutter/Dart) et les liens mis à jour pour `Linkora` et `Post-it`
+- **05 — Expérience** (`Experience.tsx`) : timeline architecturale incluant `Orange` (actuel, missions évolutives), `BTAS / Bamba Services` et `Moobicom`
+- **06 — Formation & Certifications** (`Education.tsx`) : section dédiée regroupant Baccalauréat D (2022), BTS Informatique (2025), WeCode by Epitech (2026) et Essentiels de Python 1 (Python Institute / Cisco Networking Academy / Cybastion IT Academy — 2026)
+- **07 — Contact** (`Contact.tsx`) : coordonnées complètes et formulaire Web3Forms renforcé contre le spam (champ honeypot `botcheck`, délai minimum de soumission, cooldown et validation stricte)
+
+**Navigation, Animations & Traductions**
+- Barre de navigation sticky adaptative (contraste automatique selon la section claire/sombre), indicateur actif animé (`layoutId`) et menu mobile plein écran
+- Barre de progression de lecture et curseur créatif discret sur desktop uniquement, avec respect global de `prefers-reduced-motion` (`MotionConfig reducedMotion="user"`)
+- Traduction bilingue **FR / EN** intégrale couvrant 100 % des sections (135 clés vérifiées)
+- Suppression des anciens composants obsolètes (`TechStack.tsx`, `FiberTransition.tsx`, `ParticleBackground.tsx`, `LoadingScreen.tsx`, `ThemeToggle.tsx`, `useTheme.ts`)
+
+**Vérifications**
+- TypeScript (`npx tsc --noEmit`) : 0 erreur
+- ESLint (`npm run lint`) : 0 erreur, 0 avertissement
+- Build de production (`npm run build`) : succès (First Load JS 174 kB, toutes routes statiques)
+
 ### 20/12/2026 — Projets professionnels, parcours Orange et actualisation des informations
 
 **Projets**
