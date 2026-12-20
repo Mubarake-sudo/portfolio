@@ -5,7 +5,24 @@
   "heroLine1": "Je construis des interfaces qui impressionnent.",
   "heroLine2": "Prêt à construire l'avenir avec vous.",
   "contactMe": "Contactez-moi",
+  "status": {
+    "badge": "En expérience professionnelle · Ouvert aux opportunités futures",
+    "contactTitle": "En expérience professionnelle",
+    "contactText": "Actuellement en stage chez Orange Digital Center. Je reste ouvert à discuter d'opportunités futures compatibles avec ma situation.",
+    "footer": "En expérience professionnelle · Ouvert aux opportunités futures",
+    "about": "Aujourd'hui en stage chez Orange Digital Center, je reste ouvert à discuter d'opportunités futures compatibles avec ma situation professionnelle."
+  },
   "projects": {
+    "professionalTitle": "Projets professionnels",
+    "professionalSubtitle": "Réalisations pour des clients",
+    "academicTitle": "Projets académiques & personnels",
+    "academicSubtitle": "Formation et projets personnels",
+    "printTech": {
+      "category": "Projet professionnel — Site vitrine client",
+      "description": "Conception et développement d'un site vitrine professionnel pour PRINT-TECH STUDIO, une entreprise spécialisée dans la communication visuelle, l'imprimerie et la signalétique. Le site présente les services, les réalisations, les vidéos de chantiers et les moyens de contact de l'entreprise.",
+      "imageAlt": "Aperçu du site vitrine de PRINT-TECH STUDIO",
+      "visit": "Visiter le site"
+    },
     "jbCreation": {
       "category": "Projet professionnel — Site vitrine",
       "description": "Conception et développement d'un site vitrine pour une agence de communication visuelle et digitale, présentant ses services, ses réalisations, ses offres, ses conseils et ses moyens de contact. Interface bilingue français/anglais.",

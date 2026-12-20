@@ -8,13 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { PROJECTS } from '@/lib/data';
 import type { Project } from '@/types';
 
-/* ──────────────────────────────────────────────────────────────
-   Ultra-premium project card with:
-   - 3D tilt on mousemove
-   - Spotlight glare effect following cursor
-   - Glowing border reveal on hover
-   - Morphing overlay with project info
-────────────────────────────────────────────────────────────── */
+// Carte de projet avec inclinaison 3D au survol et halo lumineux dynamique
 function ProjectCard({ project, index, isInView }: { project: Project; index: number; isInView: boolean }) {
   const { t } = useTranslation();
   const cardRef = useRef<HTMLDivElement>(null);
@@ -22,26 +16,29 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50, opacity: 0 });
   const [hovered, setHovered] = useState(false);
 
+  // Calcule la position relative du curseur sur la carte pour orienter l'angle 3D et le spot lumineux
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const card = cardRef.current;
     if (!card) return;
     const rect = card.getBoundingClientRect();
     const cx = (e.clientX - rect.left) / rect.width;  // 0–1
     const cy = (e.clientY - rect.top) / rect.height;  // 0–1
-    // tilt: max ±12 degrees
+    // Inclinaison limitée à ±14 degrés pour garder un effet subtil et lisible
     setTilt({ x: (cy - 0.5) * -14, y: (cx - 0.5) * 14 });
     setSpotlight({ x: cx * 100, y: cy * 100, opacity: 1 });
   };
 
+  // Réinitialise l'orientation à plat et masque le spot lumineux quand la souris quitte la carte
   const handleMouseLeave = () => {
     setTilt({ x: 0, y: 0 });
     setSpotlight((s) => ({ ...s, opacity: 0 }));
     setHovered(false);
   };
 
-  /* Gradient accent color per project index */
+  // Couleur d'accentuation cyclique pour donner une teinte unique à chaque projet
   const ACCENTS = ['#0A84FF', '#00D9FF', '#A78BFA', '#FF6B35', '#34D399', '#F59E0B'];
   const accent = ACCENTS[index % ACCENTS.length];
+  // Récupère la traduction du texte si disponible, sinon utilise le texte par défaut en français
   const projectText = (key: string, fallback: string) =>
     project.translationKey
       ? t(`${project.translationKey}.${key}`, { defaultValue: fallback })
@@ -258,14 +255,20 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
   );
 }
 
+// Section Projets avec deux catégories distinctes : professionnels et académiques/personnels
 export default function Projects() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
   const [showAll, setShowAll] = useState(false);
+  const { t } = useTranslation();
 
-  const featured = PROJECTS.filter((p) => p.featured);
-  const rest = PROJECTS.filter((p) => !p.featured);
-  const displayed = showAll ? PROJECTS : featured;
+  // Les projets professionnels restent toujours visibles ; les projets académiques
+  // affichent d'abord les projets mis en avant, puis la totalité via le bouton "Voir tous les projets".
+  const professional = PROJECTS.filter((p) => p.kind === 'professional');
+  const academic = PROJECTS.filter((p) => p.kind !== 'professional');
+  const featuredAcademic = academic.filter((p) => p.featured);
+  const restAcademic = academic.filter((p) => !p.featured);
+  const displayedAcademic = showAll ? academic : featuredAcademic;
 
   return (
     <section id="projects" ref={ref} className="relative section-padding">
@@ -287,13 +290,41 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {displayed.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} isInView={isInView} />
-          ))}
+        {/* Projets professionnels */}
+        <div className="mb-16">
+          <div className="mb-8">
+            <p className="section-subtitle !mb-1">
+              {t('projects.professionalSubtitle', { defaultValue: 'Réalisations pour des clients' })}
+            </p>
+            <h3 className="text-2xl md:text-3xl font-bold text-white">
+              {t('projects.professionalTitle', { defaultValue: 'Projets professionnels' })}
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {professional.map((project, i) => (
+              <ProjectCard key={project.id} project={project} index={i} isInView={isInView} />
+            ))}
+          </div>
         </div>
 
-        {rest.length > 0 && (
+        {/* Projets académiques et personnels */}
+        <div>
+          <div className="mb-8">
+            <p className="section-subtitle !mb-1">
+              {t('projects.academicSubtitle', { defaultValue: 'Formation et projets personnels' })}
+            </p>
+            <h3 className="text-2xl md:text-3xl font-bold text-white">
+              {t('projects.academicTitle', { defaultValue: 'Projets académiques & personnels' })}
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {displayedAcademic.map((project, i) => (
+              <ProjectCard key={project.id} project={project} index={i + professional.length} isInView={isInView} />
+            ))}
+          </div>
+        </div>
+
+        {restAcademic.length > 0 && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}

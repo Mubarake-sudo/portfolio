@@ -5,7 +5,24 @@
   "heroLine1": "I build interfaces that impress.",
   "heroLine2": "Ready to build the future with you.",
   "contactMe": "Contact me",
+  "status": {
+    "badge": "Currently gaining professional experience · Open to future opportunities",
+    "contactTitle": "Currently gaining professional experience",
+    "contactText": "I am currently doing an internship at Orange Digital Center. I remain open to discussing future opportunities that fit my current situation.",
+    "footer": "Currently gaining professional experience · Open to future opportunities",
+    "about": "I am currently doing an internship at Orange Digital Center and remain open to discussing future opportunities that fit my professional situation."
+  },
   "projects": {
+    "professionalTitle": "Professional projects",
+    "professionalSubtitle": "Client work",
+    "academicTitle": "Academic & personal projects",
+    "academicSubtitle": "Training and personal projects",
+    "printTech": {
+      "category": "Professional project — Client showcase website",
+      "description": "Design and development of a professional showcase website for PRINT-TECH STUDIO, a company specialising in visual communication, printing and signage. The website presents the company's services, projects, site videos and contact options.",
+      "imageAlt": "Preview of the PRINT-TECH STUDIO showcase website",
+      "visit": "Visit website"
+    },
     "jbCreation": {
       "category": "Professional project — Showcase website",
       "description": "Design and development of a showcase website for a visual and digital communications agency, presenting its services, portfolio, offers, advice and contact options. French/English interface.",

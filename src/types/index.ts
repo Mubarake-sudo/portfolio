@@ -5,6 +5,7 @@ export interface Project {
   longDescription?: string;
   translationKey?: string;
   category?: string;
+  kind?: 'professional' | 'academic';
   technologies: string[];
   image?: string;
   github?: string;
@@ -17,6 +18,7 @@ export interface Experience {
   id: string;
   company: string;
   role: string;
+  service?: string;
   period: string;
   description: string[];
   technologies?: string[];

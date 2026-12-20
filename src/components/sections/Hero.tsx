@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Download, Github, Linkedin, Mail, ChevronDown } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 // ──────────────────────────────────────────────────────────────
 //  Étapes de texte
@@ -33,15 +34,14 @@ const textSteps = [
   },
 ];
 
-// ──────────────────────────────────────────────────────────────
-//  Composant principal
-// ──────────────────────────────────────────────────────────────
+// Composant Hero avec effet de défilement immersif (scrollytelling)
 export default function Hero() {
+  const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [showCvViewer, setShowCvViewer] = useState(false);
 
-  // Hauteur totale = nb étapes × hauteur écran
+  // On ajuste la hauteur du conteneur parent au nombre d'étapes pour créer la piste de scroll
   useEffect(() => {
     const updateHeight = () => {
       if (containerRef.current) {
@@ -53,7 +53,7 @@ export default function Hero() {
     return () => window.removeEventListener('resize', updateHeight);
   }, []);
 
-  // Détection de l'étape active
+  // On calcule l'étape de texte active en fonction de la position de scroll de l'utilisateur
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
@@ -63,6 +63,7 @@ export default function Hero() {
       const clamped = Math.min(Math.max(rawIndex, 0), textSteps.length - 1);
       setActiveIndex(clamped);
     };
+    // passive: true informe le navigateur qu'on ne bloque pas le défilement pour de meilleures performances
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -124,7 +125,7 @@ export default function Hero() {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-[#0A84FF]/30">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-xs font-medium text-white/70">
-              Disponible · Open to opportunities
+              {t('status.badge', { defaultValue: 'En expérience professionnelle · Ouvert aux opportunités futures' })}
             </span>
           </div>
         </motion.div>
@@ -240,7 +241,7 @@ export default function Hero() {
         </motion.div>
 
       </div>
-        {/* CV Viewer Modal */}
+        {/* Modale de prévisualisation directe du CV pour éviter d'ouvrir un nouvel onglet */}
         {showCvViewer && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70">
             <div className="w-[92%] md:w-[80%] lg:w-[70%] h-[90%] bg-[#050816] rounded-xl overflow-hidden shadow-2xl">

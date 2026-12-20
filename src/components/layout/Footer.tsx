@@ -2,9 +2,11 @@
 
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, Code2, ArrowUp } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { NAV_ITEMS, SOCIAL_LINKS } from '@/lib/data';
 
 export default function Footer() {
+  const { t } = useTranslation();
   const scrollTo = (href: string) => {
     const id = href.replace('#', '');
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -80,11 +82,13 @@ export default function Footer() {
                   mubarake.aderemou@epitech.eu
                 </a>
               </li>
-              <li>Abidjan, Côte d&apos;Ivoire — Attécoubé</li>
+              <li>Abidjan, Côte d&apos;Ivoire</li>
               <li><a href="tel:0586269391" className="hover:text-[#0A84FF] transition-colors">0586269391</a></li>
               <li className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-emerald-400">Disponible pour missions</span>
+                <span className="text-emerald-400">
+                  {t('status.footer', { defaultValue: 'En expérience professionnelle · Ouvert aux opportunités futures' })}
+                </span>
               </li>
             </ul>
           </div>

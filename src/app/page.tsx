@@ -1,3 +1,4 @@
+// Ce composant s'exécute côté client car il gère l'état d'affichage du splash screen
 'use client';
 
 import { useState } from 'react';
@@ -15,14 +16,19 @@ import Contact from '@/components/sections/Contact';
 import LoadingScreen from '@/components/ui/LoadingScreen';
 
 export default function HomePage() {
+  // loading contrôle la visibilité de la page principale pendant l'animation d'introduction
   const [loading, setLoading] = useState(true);
 
   return (
     <>
-      {/* ── Splash / Loading Screen ── */}
+      {/* Écran d'accueil animé qui masque la page le temps que les polices et scripts s'initialisent */}
       <LoadingScreen onComplete={() => setLoading(false)} />
 
-      {/* ── Portfolio (caché pendant le loading) ── */}
+      {/* 
+        Le contenu principal reste dans le DOM avec opacity: 0 pendant le chargement.
+        Cela permet au navigateur de calculer le layout à l'avance et d'éviter un saut visuel.
+        pointerEvents est désactivé pour empêcher les clics accidentels à travers l'écran de chargement.
+      */}
       <main
         className="relative min-h-screen"
         style={{
@@ -31,24 +37,24 @@ export default function HomePage() {
           pointerEvents: loading ? 'none' : 'auto',
         }}
       >
-        {/* Global particle background */}
+        {/* Fond 3D de particules interactives qui réagit aux mouvements du curseur */}
         <ParticleBackground />
 
-        {/* Navigation */}
+        {/* Barre de navigation fixée en haut avec changement de langue et de thème */}
         <Navbar />
 
-        {/* Page sections */}
+        {/* Sections du portfolio affichées dans l'ordre de présentation */}
         <Hero />
         <About />
         <Skills />
         <TechStack />
-        {/* Animated fiber transition between TechStack and Projects */}
+        {/* Séparateur visuel animé pour faire la transition entre les technos et les projets */}
         <FiberTransition />
         <Projects />
         <Experience />
         <Contact />
 
-        {/* Footer */}
+        {/* Pied de page avec mentions légales et raccourcis de contact */}
         <Footer />
       </main>
     </>

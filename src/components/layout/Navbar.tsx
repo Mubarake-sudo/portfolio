@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Code2 } from 'lucide-react';
 import { NAV_ITEMS } from '@/lib/data';
+import LanguageSwitcher from '@/components/ui/LanguageSwitcher';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -78,6 +79,7 @@ export default function Navbar() {
 
             {/* CTA Button */}
             <div className="hidden md:flex items-center gap-3">
+              <LanguageSwitcher />
               <button
                 onClick={() => scrollTo('#contact')}
                 className="btn-primary text-xs px-5 py-2.5"
@@ -118,6 +120,9 @@ export default function Navbar() {
                   {item.label}
                 </button>
               ))}
+              <div className="px-4">
+                <LanguageSwitcher />
+              </div>
               <button
                 onClick={() => scrollTo('#contact')}
                 className="mt-2 btn-primary justify-center text-sm"

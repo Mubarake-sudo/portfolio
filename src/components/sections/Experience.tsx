@@ -3,8 +3,8 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Calendar } from 'lucide-react';
-import { EXPERIENCES, EDUCATION } from '@/lib/data';
+import { Award, Calendar } from 'lucide-react';
+import { CERTIFICATIONS, EXPERIENCES, EDUCATION } from '@/lib/data';
 
 export default function Experience() {
   const ref = useRef<HTMLElement>(null);
@@ -59,6 +59,9 @@ export default function Experience() {
                         <div>
                           <h4 className="font-bold text-white">{exp.role}</h4>
                           <p className="text-[#0A84FF] font-semibold text-sm">{exp.company}</p>
+                          {exp.service && (
+                            <p className="text-white/50 text-xs mt-1">{exp.service}</p>
+                          )}
                         </div>
                         <div className="flex items-center gap-1.5 text-white/40 text-xs">
                           <Calendar size={12} />
@@ -71,14 +74,20 @@ export default function Experience() {
                         </div>
                       </div>
 
-                      <ul className="space-y-1.5 mb-4">
-                        {exp.description.map((desc, j) => (
-                          <li key={j} className="text-white/50 text-sm flex items-start gap-2">
-                            <span className="text-[#0A84FF] mt-1.5 flex-shrink-0">▸</span>
-                            {desc}
-                          </li>
-                        ))}
-                      </ul>
+                      {exp.description.length > 0 ? (
+                        <ul className="space-y-1.5 mb-4">
+                          {exp.description.map((desc, j) => (
+                            <li key={j} className="text-white/50 text-sm flex items-start gap-2">
+                              <span className="text-[#0A84FF] mt-1.5 flex-shrink-0">▸</span>
+                              {desc}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="text-white/35 text-sm italic mb-4">
+                          Missions et réalisations à compléter prochainement.
+                        </p>
+                      )}
 
                       {exp.technologies && (
                         <div className="flex flex-wrap gap-1.5">
@@ -135,6 +144,32 @@ export default function Experience() {
 
                     </div>
                   </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Certifications */}
+            <div className="mt-12">
+              <h3 className="text-lg font-bold text-white/80 mb-6 flex items-center gap-3">
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#00D9FF] to-[#0A84FF] flex items-center justify-center">
+                  <Award size={16} className="text-white" />
+                </div>
+                Certifications
+              </h3>
+              <div className="space-y-4 pl-8">
+                {CERTIFICATIONS.map((cert) => (
+                  <div key={cert.id} className="card ml-4">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <h4 className="font-bold text-white">{cert.title}</h4>
+                        <p className="text-[#00D9FF] font-semibold text-sm">{cert.issuer}</p>
+                      </div>
+                      <div className="flex items-center gap-1.5 text-white/40 text-xs">
+                        <Calendar size={12} />
+                        <span>{cert.date}</span>
+                      </div>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>

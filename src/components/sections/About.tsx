@@ -4,16 +4,20 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Code2, Lightbulb, Target, Zap } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 const values = [
   { icon: <Code2 size={20} />, title: 'Clean Code', desc: 'SOLID, DRY, KISS — du code factorisé et maintenable.' },
-  { icon: <Zap size={20} />, title: 'Performance', desc: 'Lighthouse >95 · Server Components · Lazy loading.' },
+  { icon: <Zap size={20} />, title: 'Performance', desc: 'Interfaces optimisées, chargement maîtrisé et bonnes pratiques web.' },
   { icon: <Lightbulb size={20} />, title: 'Innovation', desc: 'Toujours à la pointe des nouvelles technologies.' },
   { icon: <Target size={20} />, title: 'Livraison', desc: 'Respect des délais et qualité au rendez-vous.' },
 ];
 
 export default function About() {
+  const { t } = useTranslation();
   const ref = useRef<HTMLElement>(null);
+  // once: true évite de relancer les animations à chaque va-et-vient dans le scroll
+  // margin: -100px attend que l'utilisateur ait bien fait défiler la section avant de l'animer
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
@@ -25,7 +29,7 @@ export default function About() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col lg:flex-row gap-16 items-center">
 
-          {/* Left – Visual */}
+          {/* Bloc visuel gauche stylisé sous forme d'éditeur de code */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -87,8 +91,10 @@ export default function About() {
                 d&apos;applications web, le frontend, le backend, les API et les bases de données.
               </p>
               <p>
-                Je recherche aujourd&apos;hui une opportunité professionnelle qui me permettra de contribuer
-                à des projets concrets et de continuer à progresser en développement logiciel.
+                {t('status.about', {
+                  defaultValue:
+                    "Aujourd'hui en stage chez Orange Digital Center, je reste ouvert à discuter d'opportunités futures compatibles avec ma situation professionnelle.",
+                })}
               </p>
             </div>
 

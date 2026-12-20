@@ -18,28 +18,29 @@ const STATUS_MESSAGES = [
   'PRÊT.',
 ];
 
+// Écran d'accueil plein écran avec barre de progression et séquence de textes d'attente
 export default function LoadingScreen({ onComplete }: { onComplete: () => void }) {
   const [progress, setProgress] = useState(0);
   const [messageIndex, setMessageIndex] = useState(0);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    /* Progress bar animation — 2.4 seconds total */
+    // Durée totale de la simulation de chargement : 2,4 secondes
     const totalDuration = 2400;
-    const interval = 20; // ms between ticks
+    const interval = 20; // Rafraîchissement toutes les 20 millisecondes (50 FPS)
     const steps = totalDuration / interval;
     let current = 0;
 
     const timer = setInterval(() => {
       current += 1;
-      /* Easing: fast at start, slows near end */
+      // Formule d'accélération/décélération (easeOut) : monte vite au début puis ralentit sur la fin
       const eased = Math.min(
         Math.round((1 - Math.pow(1 - current / steps, 2.5)) * 100),
         100
       );
       setProgress(eased);
 
-      /* Change status message at specific thresholds */
+      // Met à jour les messages textuels par paliers d'avancement
       if (eased >= 20 && messageIndex < 1) setMessageIndex(1);
       if (eased >= 40 && messageIndex < 2) setMessageIndex(2);
       if (eased >= 65 && messageIndex < 3) setMessageIndex(3);
@@ -49,11 +50,13 @@ export default function LoadingScreen({ onComplete }: { onComplete: () => void }
         clearInterval(timer);
         setTimeout(() => {
           setDone(true);
-          setTimeout(onComplete, 600); // wait for exit animation
+          // On attend 600ms pour laisser l'animation de fondu de sortie se terminer proprement
+          setTimeout(onComplete, 600);
         }, 300);
       }
     }, interval);
 
+    // On détruit l'intervalle au démontage du composant pour éviter les fuites mémoire
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

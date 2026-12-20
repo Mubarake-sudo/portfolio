@@ -5,6 +5,7 @@ import { useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { SKILLS } from '@/lib/data';
 
+// Code couleur attribué à chaque domaine pour faciliter l'identification visuelle
 const CATEGORY_COLORS: Record<string, string> = {
   Frontend: '#0A84FF',
   Backend: '#00D9FF',
@@ -13,12 +14,15 @@ const CATEGORY_COLORS: Record<string, string> = {
   Outils: '#A78BFA',
 };
 
+// Liste des filtres disponibles pour le tri des compétences
 const categories = ['Tous', 'Frontend', 'Backend', 'Database', 'Mobile', 'Outils'];
 
 export default function Skills() {
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
   const [activeCategory, setActiveCategory] = useState('Tous');
+
+  // Filtre les compétences selon l'onglet sélectionné, ou affiche la liste complète si "Tous" est actif
   const filtered = activeCategory === 'Tous' ? SKILLS : SKILLS.filter((skill) => skill.category === activeCategory);
 
   return (

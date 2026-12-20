@@ -4,10 +4,12 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Send, Github, Linkedin, Mail, MapPin, CheckCircle, AlertCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
 export default function Contact() {
+  const { t } = useTranslation();
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
   const [status, setStatus] = useState<FormStatus>('idle');
@@ -82,10 +84,15 @@ export default function Contact() {
             <div className="card">
               <div className="flex items-center gap-3 mb-4">
                 <span className="w-3 h-3 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-emerald-400 font-semibold text-sm">Disponible pour missions</span>
+                <span className="text-emerald-400 font-semibold text-sm">
+                  {t('status.contactTitle', { defaultValue: 'En expérience professionnelle' })}
+                </span>
               </div>
               <p className="text-white/50 text-sm leading-relaxed">
-                Actuellement disponible pour des projets freelance, des stages ou des opportunités d&apos;emploi en Full Stack.
+                {t('status.contactText', {
+                  defaultValue:
+                    "Actuellement en stage chez Orange Digital Center. Je reste ouvert à discuter d'opportunités futures compatibles avec ma situation.",
+                })}
               </p>
             </div>
 
@@ -143,7 +150,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-white/40 text-xs">Localisation</p>
-                  <p className="text-white text-sm font-medium">Abidjan, Côte d&apos;Ivoire — Attécoubé</p>
+                  <p className="text-white text-sm font-medium">Abidjan, Côte d&apos;Ivoire</p>
                 </div>
               </div>
 
